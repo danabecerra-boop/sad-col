@@ -415,8 +415,28 @@ def estado():
     for p in pubs[-5:]:
         print(f"    {p.get('fecha','')[:16]}  post {p.get('wp_post_id')}  "
               f"{p.get('semaforo','')}  {p.get('slug','')}")
-    print(f"\n  Conexiones: WordPress ✓ · GA4 ✓ · Ahrefs ✓ · Google Chat ✓ · "
-          f"Search Console ✗ (falta conectar)")
+    # Las conexiones se PRUEBAN, no se declaran: la línea anterior estaba escrita a mano y decía
+    # «Search Console ✗ (falta conectar)» aunque el planificador acababa de leer datos reales de la
+    # propiedad. Un estado que miente en verde o en rojo se deja de mirar.
+    env = {}
+    ruta_env = os.path.join(HOME, ".env")
+    if os.path.exists(ruta_env):
+        for linea in open(ruta_env, encoding="utf-8", errors="ignore"):
+            linea = linea.strip()
+            if linea and not linea.startswith("#") and "=" in linea:
+                k, v = linea.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    cred = env.get("GA4_CREDENTIALS_PATH") or ""
+    hay_credencial = os.path.exists(os.path.expanduser(cred)) if cred else False
+    conexiones = [
+        ("WordPress", bool(env.get("WP_USER") and env.get("WP_APP_PASSWORD")),
+         "falta WP_USER/WP_APP_PASSWORD"),
+        ("Google Chat", bool(env.get("GCHAT_WEBHOOK_SADCOL")), "falta GCHAT_WEBHOOK_SADCOL"),
+        ("Search Console", bool(hay_credencial and env.get("GSC_SITE")), "falta credencial o GSC_SITE"),
+        ("GA4", bool(hay_credencial), "falta GA4_CREDENTIALS_PATH legible"),
+    ]
+    for nombre, ok, motivo in conexiones:
+        print(f"  {nombre:16s}: {'✓' if ok else '✗ ' + motivo}")
     return 0
 
 
