@@ -166,19 +166,32 @@ def extraer(html: str):
 # --------------------------------------------------------------------------- #
 # Contraste
 # --------------------------------------------------------------------------- #
+def _contiene(texto: str, aguja: str) -> bool:
+    """¿La aguja aparece como cifra completa?
+
+    Sin los límites, «47 %» se «respaldaba» dentro de un «24,7 %» ajeno y una cifra inventada pasaba
+    la compuerta — el peor fallo posible en un verificador. Se exige que no haya dígitos ni
+    separadores pegados a los dos lados.
+    """
+    if not aguja:
+        return False
+    patron = r"(?<![0-9.,])" + re.escape(aguja) + r"(?![0-9])"
+    return re.search(patron, texto) is not None
+
+
 def respaldo(valor_norm: str, por_linea, completo):
     """¿La afirmación está en alguna fuente? Devuelve (archivo, linea, contexto) o None."""
     for linea_norm, archivo, n in por_linea:
-        if valor_norm and valor_norm in linea_norm:
+        if _contiene(linea_norm, valor_norm):
             return archivo, n, linea_norm
     for doc_norm, archivo, _ in completo:
-        if valor_norm and valor_norm in doc_norm:
+        if _contiene(doc_norm, valor_norm):
             return archivo, None, None
     # último intento: sin el separador decimal, por si la fuente usa otro formato
     suelto = re.sub(r"[.,]", "", valor_norm)
     if len(suelto) >= 3:
         for doc_norm, archivo, _ in completo:
-            if suelto in re.sub(r"[.,]", "", doc_norm):
+            if _contiene(re.sub(r"[.,]", "", doc_norm), suelto):
                 return archivo, None, None
     return None
 
