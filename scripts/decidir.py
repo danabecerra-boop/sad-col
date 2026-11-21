@@ -501,10 +501,37 @@ def cola0_entrantes():
     except Exception:
         return []
     out = []
-    for t in (d.get("tareas") or []):
+    for i, t in enumerate(d.get("tareas") or [], start=1):
         if t.get("atendida"):
             continue
-        out.append({**t, "cola": t.get("cola") or "Cola 0 · Entrante del monitoreo"})
+        titulo = str(t.get("titulo") or "").strip()
+        if not titulo:
+            continue
+        # La tarea entrante llega con título y fuente, y NADA MÁS. Pasarla tal cual al digest deja
+        # al productor con una tarea sin slug ni keyword: no puede escribirla y se va a la siguiente
+        # actualización. Medido el 21-11-2026: la novedad quedó primera en el plan y el productor
+        # produjo otra pieza sin siquiera mencionarla. Aquí se completa lo que el productor necesita.
+        keyword = str(t.get("keyword_principal") or titulo)[:110]
+        out.append({
+            **t,
+            "task_id": t.get("task_id") or f"ext-{i:03d}",
+            "accion": t.get("accion") or "CREAR",
+            "cola": t.get("cola") or "Cola 0 · Entrante del monitoreo",
+            "urgencia": t.get("urgencia") or "ALTA",
+            "titulo": titulo,
+            "slug": t.get("slug") or _slug_de(keyword),
+            "keyword_principal": keyword,
+            "categoria_id": t.get("categoria_id") or categorizar(titulo),
+            "url_canonica": t.get("url_canonica") or t.get("url_fuente"),
+            "wp_post_id": None,
+            "fuente": t.get("url_fuente") or t.get("fuente"),
+            "norma": t.get("norma"),
+            "fecha_norma": t.get("fecha_norma"),
+            "razones": t.get("razones") or [
+                f"Novedad normativa del monitor: {titulo[:110]}",
+                f"Norma: {t.get('norma') or '—'} · fuente: {t.get('url_fuente') or '—'}",
+            ],
+        })
     return out
 
 # ---------------------------------------------------------------- decisión
