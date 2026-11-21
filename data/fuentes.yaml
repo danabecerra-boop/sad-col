@@ -1,0 +1,114 @@
+# Fuentes oficiales de SAD Colombia, con su condición medida el 2026-11-21 (curl con User-Agent de
+# navegador). El radar del pipeline y el agente de monitoreo multi-país usan este archivo.
+#
+# Regla: una fuente sin RSS se recorre por página; si devuelve 403/000 sin User-Agent, se registra la
+# condición y NO se da por caída. La prensa nunca es fuente de una cifra: solo sirve para detectar
+# preguntas y oportunidades.
+pais: CO
+nombre: Colombia
+autoridades:
+  - nombre: DIAN — normatividad
+    url: https://www.dian.gov.co/normatividad/Normatividad/
+    uso: resoluciones, decretos, conceptos y actos administrativos tributarios
+    estado: 200
+    rss: null
+    peso: 10
+  - nombre: DIAN — normograma
+    url: https://normograma.dian.gov.co/dian/
+    uso: texto compilado del Estatuto Tributario y normas concordantes
+    estado: 200
+    rss: null
+    peso: 10
+  - nombre: Ministerio del Trabajo — normatividad
+    url: https://www.mintrabajo.gov.co/normatividad
+    uso: decretos y resoluciones laborales, jornada, recargos, licencias
+    estado: 200
+    rss: null
+    peso: 9
+  - nombre: UGPP
+    url: https://www.ugpp.gov.co/feed
+    uso: aportes al sistema de protección social, parafiscales y fiscalización
+    estado: 200
+    rss: https://www.ugpp.gov.co/feed
+    peso: 8
+  - nombre: Superintendencia de Sociedades — normatividad
+    url: https://www.supersociedades.gov.co/normatividad
+    uso: obligaciones societarias, estados financieros, circulares externas
+    estado: 200
+    rss: null
+    peso: 8
+  - nombre: CTCP — Consejo Técnico de la Contaduría Pública
+    url: https://www.ctcp.gov.co/normatividad
+    uso: marco técnico normativo (NIIF) y orientaciones técnicas
+    estado: 200
+    rss: null
+    peso: 8
+  - nombre: CTCP — conceptos
+    url: https://www.ctcp.gov.co/conceptos
+    uso: conceptos de consulta contable (orientación, no norma obligatoria)
+    estado: 200
+    rss: null
+    peso: 6
+  - nombre: Presidencia de la República — prensa
+    url: https://www.presidencia.gov.co/prensa
+    uso: decretos y anuncios del Gobierno (salario mínimo, emergencias)
+    estado: 200
+    rss: null
+    peso: 8
+  - nombre: Función Pública — Gestor Normativo
+    url: https://www.funcionpublica.gov.co/eva/gestornormativo/
+    uso: texto vigente de leyes y decretos (reemplaza a Secretaría del Senado, que no responde)
+    estado: 200
+    rss: null
+    peso: 9
+  - nombre: Cámara de Representantes
+    url: https://www.camara.gov.co/feed
+    uso: proyectos de ley y su etapa legislativa (nunca como norma vigente)
+    estado: 200
+    rss: https://www.camara.gov.co/feed
+    peso: 5
+  - nombre: Cámara de Comercio de Bogotá
+    url: https://www.ccc.org.co/feed
+    uso: matrícula mercantil, renovación y registro
+    estado: 200
+    rss: https://www.ccc.org.co/feed
+    peso: 6
+  - nombre: RUES — Registro Único Empresarial y Social
+    url: https://www.rues.org.co/
+    uso: consulta de existencia y matrícula de empresas
+    estado: 200
+    rss: null
+    peso: 5
+  - nombre: DANE — IPC
+    url: https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc
+    uso: IPC e indicadores que alimentan UVT, salarios y correcciones
+    estado: 200
+    rss: null
+    peso: 7
+  - nombre: DANE — mercado laboral
+    url: https://www.dane.gov.co/index.php/estadisticas-por-tema/mercado-laboral/empleo-y-desempleo
+    uso: empleo, informalidad y promedios salariales
+    estado: 200
+    rss: null
+    peso: 6
+  - nombre: Banco de la República — noticias
+    url: https://www.banrep.gov.co/es/noticias
+    uso: tasas, inflación y medidas cambiarias
+    estado: 200
+    rss: null
+    peso: 6
+caidas:
+  - nombre: Secretaría del Senado
+    url: https://www.secretariasenado.gov.co/
+    estado: 000
+    nota: no responde desde esta red (timeout/TLS). Usar Función Pública o SUIN-Juriscol.
+  - nombre: SUIN-Juriscol
+    url: https://www.suin-juriscol.gov.co/
+    estado: 000
+    nota: no responde desde esta red; es la fuente ideal para el texto vigente de una ley.
+prensa_solo_para_temas:
+  - Portafolio
+  - La República
+  - El Tiempo
+  - Valora Analitik
+  - Actualícese (contenido de terceros, nunca como fuente de una cifra)

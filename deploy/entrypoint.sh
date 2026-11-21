@@ -1,0 +1,148 @@
+#!/bin/sh
+# Arranque de SAD COL en contenedor.
+#
+# Hace tres cosas antes de cederle el control a s6:
+#   1. Reconstruye /opt/sad-col/.env desde las variables de entorno (los secretos viven en Coolify,
+#      no en la imagen ni en el repo).
+#   2. Siembra el estado de trabajo que el pipeline espera encontrar (data/ y data/inbox/).
+#   3. Instala las skills y registra los jobs de cron, una sola vez: `hermes cron create` escribe en
+#      /opt/data, que es volumen, así que sobreviven a los redeploys.
+#
+# Todo es idempotente: si el contenedor se reinicia, no duplica nada.
+
+set -eu
+
+SAD_COL_HOME="${SAD_COL_HOME:-/opt/sad-col}"
+export SAD_COL_HOME
+
+log() { printf '[sad-col] %s\n' "$*"; }
+
+. "$SAD_COL_HOME/deploy/marca-arranque.sh" 2>/dev/null || true
+
+# --- 1. .env desde el entorno --------------------------------------------------------------
+# Se escribe completo cada arranque: así, si una variable cambia en Coolify, el contenedor la toma
+# sin reconstruir la imagen. Se listan solo las claves que el pipeline lee.
+ENV_FILE="$SAD_COL_HOME/.env"
+: > "$ENV_FILE.chunks"
+for k in WP_USER WP_APP_PASSWORD WP_SITE_URL WP_AUTH_HEADER \
+         GCHAT_WEBHOOK_SADCOL \
+         LITELLM_API_KEY LITELLM_BASE_URL \
+         SAD_COL_AUTOPUBLICAR_HASTA \
+         GA4_CREDENTIALS_PATH GSC_SITE GSC_PREFIX; do
+    eval "v=\${$k:-}"
+    [ -n "$v" ] && printf '%s=%s\n' "$k" "$v" >> "$ENV_FILE.chunks"
+done
+mv "$ENV_FILE.chunks" "$ENV_FILE"
+chmod 600 "$ENV_FILE"
+log "variables escritas en .env: $(grep -c '=' "$ENV_FILE" || true)"
+
+# Aviso explícito de lo que falta: un pipeline sin webhook no avisa, y eso no se nota hasta que
+# nadie se entera de nada.
+for k in WP_USER WP_APP_PASSWORD GCHAT_WEBHOOK_SADCOL LITELLM_API_KEY; do
+    eval "v=\${$k:-}"
+    [ -z "$v" ] && log "AVISO: $k sin valor — esa función no va a operar"
+done
+
+# Hermes vive en /opt/data: ahí van su .env y su config de modelo. Solo se escribe lo que falta,
+# para no pisar una configuración hecha desde el panel.
+mkdir -p /opt/data
+if [ -n "${LITELLM_API_KEY:-}" ]; then
+    grep -q '^LITELLM_API_KEY=' /opt/data/.env 2>/dev/null || \
+        printf 'LITELLM_API_KEY=%s\n' "$LITELLM_API_KEY" >> /opt/data/.env
+fi
+# Se reescribe en cada arranque: es configuración derivada de las variables, no un archivo que se
+# edite a mano. Antes se creaba solo si faltaba y salía SIN api_key, así que el proveedor recibía el
+# marcador de relleno y respondía «LiteLLM Virtual Key expected. Received=no-key-configured» (401).
+cat > /opt/data/config.yaml <<YAML
+model:
+  default: "${SAD_COL_MODEL:-deepseek/deepseek-v4-flash}"
+  provider: "custom"
+  base_url: "${LITELLM_BASE_URL:-https://alegra-litellm.alegra.com/v1}"
+  api_key: "${LITELLM_API_KEY}"
+YAML
+log "config de modelo escrita (incluye api_key: sin ella el proveedor da 401)"
+
+# --- 2. Estado de trabajo ------------------------------------------------------------------
+mkdir -p "$SAD_COL_HOME/data/inbox" "$SAD_COL_HOME/data/drafts" "$SAD_COL_HOME/data/auditoria" \
+         "$SAD_COL_HOME/data/investigacion" "$SAD_COL_HOME/data/radar" "$SAD_COL_HOME/logs"
+[ -f "$SAD_COL_HOME/data/estado.json" ] || echo '{"publicaciones": []}' > "$SAD_COL_HOME/data/estado.json"
+log "estado de trabajo en $SAD_COL_HOME/data"
+
+# --- 3. Skills y jobs ----------------------------------------------------------------------
+# Las skills del repo viven en /opt/data/skills (volumen), que es donde Hermes las busca.
+for s in sad-col-blog sad-col-auditor; do
+    if [ -d "$SAD_COL_HOME/skills/$s" ]; then
+        mkdir -p "/opt/data/skills/alegra"
+        cp -r "$SAD_COL_HOME/skills/$s" "/opt/data/skills/alegra/" 2>/dev/null || \
+            log "no se pudo copiar la skill $s"
+    fi
+done
+
+if command -v hermes >/dev/null 2>&1; then
+    # bash, no sh: el instalador usa BASH_SOURCE para ubicar el proyecto. Con `sh` (dash) la ruta
+    # se resolvía como `/` y los jobs se creaban sin Workdir y sin los scripts --no-agent.
+    if bash "$SAD_COL_HOME/deploy/instalar_jobs.sh" >/tmp/jobs.log 2>&1; then
+        log "jobs verificados: $(grep -c '^  +' /tmp/jobs.log || true) nuevo(s), $(grep -c '^  =' /tmp/jobs.log || true) ya existían"
+    else
+        log "AVISO: el instalador de jobs falló — revisar /tmp/jobs.log"
+        tail -5 /tmp/jobs.log 2>/dev/null || true
+    fi
+else
+    log "AVISO: no encuentro el CLI de Hermes; los jobs no se registran"
+fi
+
+# --- 4. planificador -----------------------------------------------------------------------
+# El ticker de cron vive DENTRO del gateway. En un contenedor no hay systemd que lo levante, así
+# que `hermes cron run` responde «Scheduler is not ready» y los jobs no se disparan nunca: se ven
+# programados y activos, y no corren. Se lanza aquí, en segundo plano, y se comprueba el latido.
+if command -v hermes >/dev/null 2>&1; then
+    if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
+        log "planificador ya activo"
+    else
+        nohup hermes gateway run >/var/log/sad-col-gateway.log 2>&1 &
+        i=0
+        while [ "$i" -lt 30 ]; do
+            hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]" && break
+            i=$((i+1)); sleep 2
+        done
+        if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
+            log "planificador activo — $(hermes cron status 2>/dev/null | grep -iE "ticker heartbeat: *[0-9]" | head -1 | sed 's/^ *//')"
+        else
+            # Segunda vía: el backend (`hermes serve`) también lleva el ticker en proceso. Se prueba
+            # solo si el gateway no dio latido, para no tener dos planificadores compitiendo.
+            log "el gateway no dio latido; probando el backend en proceso"
+            nohup hermes serve --port 0 >/var/log/sad-col-serve.log 2>&1 &
+            j=0
+            while [ "$j" -lt 20 ]; do
+                hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]" && break
+                j=$((j+1)); sleep 2
+            done
+            if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
+                log "planificador activo por el backend — $(hermes cron status 2>/dev/null | grep -iE "ticker heartbeat: *[0-9]" | head -1 | sed 's/^ *//')"
+            else
+                # Tercera vía, la que no depende de ningún servicio: un tick propio cada minuto.
+                # `hermes cron tick` ejecuta lo que esté vencido, así que con este bucle los jobs
+                # corren igual aunque el gateway no arranque en el contenedor.
+                log "arrancando tick propio cada 60 s"
+                (
+                    while true; do
+                        hermes cron tick >>/var/log/sad-col-tick.log 2>&1
+                        sleep 60
+                    done
+                ) &
+                sleep 3
+                if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
+                    log "planificador activo por tick propio"
+                else
+                    log "AVISO: sin latido del planificador; revisar /var/log/sad-col-tick.log"
+                    tail -3 /var/log/sad-col-tick.log 2>/dev/null | sed 's/^/  tick: /'
+                    tail -3 /var/log/sad-col-gateway.log 2>/dev/null | sed 's/^/  gw: /'
+                fi
+            fi
+        fi
+    fi
+fi
+
+# --- 5. s6 ---------------------------------------------------------------------------------
+log "arrancando el árbol de supervisión"
+exec /init /opt/hermes/docker/main-wrapper.sh "$@"

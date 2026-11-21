@@ -1,0 +1,40 @@
+{
+  "_nota": "Solo landings con HTTP 200 verificado el 2026-11-21 (curl con User-Agent de navegador). Las que dan 404 se listan abajo y el QA las bloquea.",
+  "verificadas": [
+    {
+      "url": "https://www.alegra.com/colombia/",
+      "nombre": "Alegra Colombia",
+      "estado": 200
+    },
+    {
+      "url": "https://www.alegra.com/colombia/contabilidad/",
+      "nombre": "Alegra Contabilidad",
+      "estado": 200
+    },
+    {
+      "url": "https://www.alegra.com/colombia/facturacion-electronica/",
+      "nombre": "Facturación electrónica",
+      "estado": 200
+    },
+    {
+      "url": "https://www.alegra.com/colombia/nomina/",
+      "nombre": "Alegra Nómina",
+      "estado": 200
+    },
+    {
+      "url": "https://www.alegra.com/colombia/pos/",
+      "nombre": "Alegra POS",
+      "estado": 200
+    }
+  ],
+  "no_existen": [
+    {
+      "url": "https://www.alegra.com/colombia/software-contable/",
+      "estado": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/plan-contable/",
+      "estado": 404
+    }
+  ]
+}

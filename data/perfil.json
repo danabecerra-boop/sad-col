@@ -1,0 +1,282 @@
+{
+  "sitio": "https://siemprealdia.co/colombia",
+  "rest": "https://siemprealdia.co/colombia/wp-json/wp/v2",
+  "medido": "2026-11-21",
+  "total_posts": 1060,
+  "credencial": {
+    "usuario": "Dana Becerra",
+    "rol": [
+      "administrator"
+    ],
+    "metodo": "Application Password (Basic)"
+  },
+  "categorias": [
+    {
+      "id": 19,
+      "slug": "contabilidad",
+      "name": "Contabilidad",
+      "count": 273
+    },
+    {
+      "id": 31,
+      "slug": "derecho-laboral",
+      "name": "Derecho laboral",
+      "count": 76
+    },
+    {
+      "id": 33,
+      "slug": "estudiantes",
+      "name": "Estudiantes",
+      "count": 67
+    },
+    {
+      "id": 20,
+      "slug": "finanzas",
+      "name": "Finanzas",
+      "count": 65
+    },
+    {
+      "id": 1,
+      "slug": "impuestos",
+      "name": "Impuestos",
+      "count": 579
+    }
+  ],
+  "extension_palabras": {
+    "n": 100,
+    "min": 1208,
+    "p25": 3030,
+    "mediana": 4121,
+    "p75": 4760,
+    "max": 8607
+  },
+  "voz": {
+    "predominio": "tuteo",
+    "medicion": "1 marca de usted en 120 piezas; 224 «tus» + 233 «tu» + 1.138 imperativos de tú",
+    "voseo": "prohibido"
+  },
+  "estructura": {
+    "con_modulos_html": 96,
+    "mediana_modulos": 12,
+    "h2_mediana": 18,
+    "h2_forma_corta_total": 1774,
+    "h2_con_level_total": 0,
+    "con_tabla": 99,
+    "con_details": 4,
+    "con_h1_cuerpo": 1,
+    "modulos_por_post": [
+      29,
+      27,
+      26,
+      26,
+      26,
+      25,
+      24,
+      21,
+      21,
+      20,
+      20,
+      20,
+      19,
+      19,
+      19,
+      18,
+      18,
+      18,
+      17,
+      17
+    ]
+  },
+  "h2_delimitador": {
+    "forma_dominante": "<!-- wp:heading -->",
+    "con_nivel_total": 0,
+    "forma_corta_total": 1774
+  },
+  "secciones_frecuencia": {
+    "respuestas_rapidas": 89,
+    "fuentes": 119,
+    "faq": 120,
+    "checklist": 81,
+    "errores": 90,
+    "relacionados": 28,
+    "conclusion": 66,
+    "conclusion_dos_puntos": 17,
+    "aplicacion_practica": 3
+  },
+  "sumario_caracteres": {
+    "mediana": 146,
+    "p25": 141,
+    "p75": 154,
+    "rango_qa": "120-175"
+  },
+  "paleta": [
+    [
+      "#18283f",
+      979
+    ],
+    [
+      "#ffffff",
+      265
+    ],
+    [
+      "#00d6bc",
+      253
+    ],
+    [
+      "#dce5e9",
+      247
+    ],
+    [
+      "#123047",
+      225
+    ],
+    [
+      "#173653",
+      157
+    ],
+    [
+      "#e5eaf0",
+      144
+    ],
+    [
+      "#dde5e8",
+      110
+    ],
+    [
+      "#e5e7eb",
+      108
+    ],
+    [
+      "#008f7a",
+      103
+    ],
+    [
+      "#f4f9fa",
+      97
+    ],
+    [
+      "#f8fafc",
+      94
+    ]
+  ],
+  "clases_componentes": [
+    [
+      "has-text-align-center",
+      1625
+    ],
+    [
+      "tip-entrada",
+      439
+    ],
+    [
+      "has-fixed-layout",
+      130
+    ],
+    [
+      "title",
+      77
+    ],
+    [
+      "card",
+      77
+    ],
+    [
+      "size-large",
+      74
+    ],
+    [
+      "txt",
+      71
+    ],
+    [
+      "is-resized",
+      62
+    ],
+    [
+      "aligncenter",
+      61
+    ],
+    [
+      "tag",
+      58
+    ],
+    [
+      "item",
+      56
+    ],
+    [
+      "desc",
+      46
+    ],
+    [
+      "step",
+      41
+    ],
+    [
+      "box",
+      41
+    ],
+    [
+      "row",
+      36
+    ],
+    [
+      "sad-pn-card",
+      33
+    ],
+    [
+      "field",
+      33
+    ],
+    [
+      "q",
+      31
+    ],
+    [
+      "n",
+      30
+    ],
+    [
+      "x",
+      29
+    ],
+    [
+      "is-style-stripes",
+      28
+    ],
+    [
+      "grid",
+      28
+    ],
+    [
+      "a",
+      27
+    ],
+    [
+      "sad-card",
+      26
+    ],
+    [
+      "sad-lor",
+      25
+    ]
+  ],
+  "cadencia_mensual": {
+    "2026-03": 14,
+    "2026-04": 47,
+    "2026-05": 38,
+    "2026-06": 46,
+    "2026-07": 49,
+    "2026-08": 40,
+    "2026-09": 39,
+    "2026-10": 50,
+    "2026-11": 20
+  },
+  "landings_verificadas": [
+    "https://www.alegra.com/colombia/",
+    "https://www.alegra.com/colombia/contabilidad/",
+    "https://www.alegra.com/colombia/facturacion-electronica/",
+    "https://www.alegra.com/colombia/nomina/",
+    "https://www.alegra.com/colombia/pos/"
+  ]
+}

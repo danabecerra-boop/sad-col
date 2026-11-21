@@ -1,0 +1,518 @@
+{
+  "sitio": "https://siemprealdia.co/colombia",
+  "medido": "2026-11-21",
+  "categorias": [
+    {
+      "id": 19,
+      "slug": "contabilidad",
+      "name": "Contabilidad",
+      "count": 273
+    },
+    {
+      "id": 31,
+      "slug": "derecho-laboral",
+      "name": "Derecho laboral",
+      "count": 76
+    },
+    {
+      "id": 33,
+      "slug": "estudiantes",
+      "name": "Estudiantes",
+      "count": 67
+    },
+    {
+      "id": 20,
+      "slug": "finanzas",
+      "name": "Finanzas",
+      "count": 65
+    },
+    {
+      "id": 1,
+      "slug": "impuestos",
+      "name": "Impuestos",
+      "count": 579
+    }
+  ],
+  "tags": [
+    {
+      "id": 40,
+      "slug": "noticias",
+      "name": "noticias",
+      "count": 84
+    },
+    {
+      "id": 51,
+      "slug": "niif",
+      "name": "NIIF",
+      "count": 36
+    },
+    {
+      "id": 1991,
+      "slug": "alegra-contabilidad",
+      "name": "Alegra Contabilidad",
+      "count": 33
+    },
+    {
+      "id": 87,
+      "slug": "estados-financieros",
+      "name": "estados financieros",
+      "count": 30
+    },
+    {
+      "id": 123,
+      "slug": "facturacion-electronica",
+      "name": "facturación electrónica",
+      "count": 21
+    },
+    {
+      "id": 223,
+      "slug": "analisis-financiero",
+      "name": "análisis financiero",
+      "count": 17
+    },
+    {
+      "id": 82,
+      "slug": "niif-para-pymes",
+      "name": "NIIF para pymes",
+      "count": 16
+    },
+    {
+      "id": 88,
+      "slug": "cierre-contable",
+      "name": "cierre contable",
+      "count": 15
+    },
+    {
+      "id": 244,
+      "slug": "retencion-en-la-fuente",
+      "name": "retención en la fuente",
+      "count": 15
+    },
+    {
+      "id": 77,
+      "slug": "regimen-simple-de-tributacion",
+      "name": "régimen simple de tributación",
+      "count": 14
+    },
+    {
+      "id": 269,
+      "slug": "declaracion-de-renta",
+      "name": "declaración de renta",
+      "count": 14
+    },
+    {
+      "id": 325,
+      "slug": "declaracion-de-renta-personas-naturales",
+      "name": "declaración de renta personas naturales",
+      "count": 14
+    },
+    {
+      "id": 326,
+      "slug": "revisor-fiscal",
+      "name": "revisor fiscal",
+      "count": 14
+    },
+    {
+      "id": 3135,
+      "slug": "uvt-2025",
+      "name": "UVT 2025",
+      "count": 14
+    },
+    {
+      "id": 3034,
+      "slug": "formulario-210-ag-2025",
+      "name": "formulario 210 AG 2025",
+      "count": 13
+    },
+    {
+      "id": 60,
+      "slug": "declaracion-de-renta-personas-juridicas",
+      "name": "declaración de renta personas jurídicas",
+      "count": 12
+    },
+    {
+      "id": 163,
+      "slug": "declaracion-de-renta-de-personas-naturales",
+      "name": "declaración de renta de personas naturales",
+      "count": 12
+    },
+    {
+      "id": 149,
+      "slug": "tasa-minima-de-tributacion",
+      "name": "tasa mínima de tributación",
+      "count": 11
+    },
+    {
+      "id": 1323,
+      "slug": "dian",
+      "name": "Dian",
+      "count": 10
+    },
+    {
+      "id": 469,
+      "slug": "formulario-210",
+      "name": "Formulario 210",
+      "count": 9
+    },
+    {
+      "id": 811,
+      "slug": "software-contable",
+      "name": "software contable",
+      "count": 9
+    },
+    {
+      "id": 1468,
+      "slug": "beneficio-de-auditoria",
+      "name": "beneficio de auditoría",
+      "count": 9
+    },
+    {
+      "id": 3158,
+      "slug": "declaracion-de-renta-ag-2025",
+      "name": "declaración de renta AG 2025",
+      "count": 9
+    },
+    {
+      "id": 2329,
+      "slug": "calendario-tributario-2026",
+      "name": "calendario tributario 2026",
+      "count": 8
+    },
+    {
+      "id": 2736,
+      "slug": "ley-2277-de-2022",
+      "name": "Ley 2277 de 2022",
+      "count": 8
+    },
+    {
+      "id": 393,
+      "slug": "informes-de-sostenibilidad",
+      "name": "informes de sostenibilidad",
+      "count": 8
+    },
+    {
+      "id": 625,
+      "slug": "indicadores-financieros",
+      "name": "indicadores financieros",
+      "count": 8
+    },
+    {
+      "id": 2087,
+      "slug": "informacion-exogena-2025-2",
+      "name": "información exógena 2025",
+      "count": 8
+    },
+    {
+      "id": 317,
+      "slug": "nomina",
+      "name": "nómina",
+      "count": 7
+    },
+    {
+      "id": 392,
+      "slug": "sostenibilidad",
+      "name": "sostenibilidad",
+      "count": 7
+    },
+    {
+      "id": 569,
+      "slug": "liquidacion-de-nomina",
+      "name": "liquidación de nómina",
+      "count": 7
+    },
+    {
+      "id": 1342,
+      "slug": "ley-2381-de-2024",
+      "name": "Ley 2381 de 2024",
+      "count": 7
+    },
+    {
+      "id": 1689,
+      "slug": "software-contable-con-ia",
+      "name": "software contable con IA",
+      "count": 7
+    },
+    {
+      "id": 1733,
+      "slug": "ley-2466-de-2025",
+      "name": "Ley 2466 de 2025",
+      "count": 7
+    },
+    {
+      "id": 1841,
+      "slug": "automatizacion-contable",
+      "name": "automatización contable",
+      "count": 7
+    },
+    {
+      "id": 2820,
+      "slug": "ia-para-contadores",
+      "name": "ia para contadores",
+      "count": 7
+    },
+    {
+      "id": 2538,
+      "slug": "informacion-exogena",
+      "name": "información exógena",
+      "count": 6
+    },
+    {
+      "id": 164,
+      "slug": "declaracion-de-renta-de-personas-juridicas",
+      "name": "declaración de renta de personas jurídicas",
+      "count": 6
+    },
+    {
+      "id": 349,
+      "slug": "junta-central-de-contadores",
+      "name": "junta central de contadores",
+      "count": 6
+    },
+    {
+      "id": 354,
+      "slug": "pos-electronico",
+      "name": "pos electrónico",
+      "count": 6
+    },
+    {
+      "id": 739,
+      "slug": "normas-de-aseguramiento",
+      "name": "normas de aseguramiento",
+      "count": 6
+    },
+    {
+      "id": 1545,
+      "slug": "derecho-laboral",
+      "name": "derecho laboral",
+      "count": 6
+    },
+    {
+      "id": 1725,
+      "slug": "gestion-financiera",
+      "name": "gestión financiera",
+      "count": 6
+    },
+    {
+      "id": 76,
+      "slug": "regimen-simple",
+      "name": "régimen simple",
+      "count": 5
+    },
+    {
+      "id": 91,
+      "slug": "facturacion-electronica-dian",
+      "name": "facturación electrónica Dian",
+      "count": 5
+    },
+    {
+      "id": 92,
+      "slug": "facturacion-electronica-colombia",
+      "name": "facturación electrónica Colombia",
+      "count": 5
+    },
+    {
+      "id": 129,
+      "slug": "informacion-exogena-2025",
+      "name": "información exogena 2025",
+      "count": 5
+    },
+    {
+      "id": 181,
+      "slug": "estado-de-resultados",
+      "name": "estado de resultados",
+      "count": 5
+    },
+    {
+      "id": 185,
+      "slug": "revisoria-fiscal",
+      "name": "revisoría fiscal",
+      "count": 5
+    },
+    {
+      "id": 224,
+      "slug": "conciliacion-bancaria",
+      "name": "conciliación bancaria",
+      "count": 5
+    },
+    {
+      "id": 319,
+      "slug": "regimen-simple-de-tributacion-2024",
+      "name": "régimen simple de tributación 2024",
+      "count": 5
+    },
+    {
+      "id": 322,
+      "slug": "obligaciones-del-regimen-simple-de-tributacion",
+      "name": "obligaciones del régimen simple de tributación",
+      "count": 5
+    },
+    {
+      "id": 341,
+      "slug": "contabilidad",
+      "name": "contabilidad",
+      "count": 5
+    },
+    {
+      "id": 403,
+      "slug": "activos-fijos",
+      "name": "activos fijos",
+      "count": 5
+    },
+    {
+      "id": 485,
+      "slug": "conciliacion-fiscal",
+      "name": "conciliación fiscal",
+      "count": 5
+    },
+    {
+      "id": 515,
+      "slug": "formulario-260",
+      "name": "Formulario 260",
+      "count": 5
+    },
+    {
+      "id": 743,
+      "slug": "factura-electronica",
+      "name": "factura electrónica",
+      "count": 5
+    },
+    {
+      "id": 840,
+      "slug": "gestion-contable",
+      "name": "gestión contable",
+      "count": 5
+    },
+    {
+      "id": 1095,
+      "slug": "documento-equivalente-electronico",
+      "name": "documento equivalente electrónico",
+      "count": 5
+    },
+    {
+      "id": 1158,
+      "slug": "nomina-electronica-colombia",
+      "name": "nómina electrónica Colombia",
+      "count": 5
+    },
+    {
+      "id": 2920,
+      "slug": "personas-naturales",
+      "name": "personas naturales",
+      "count": 5
+    },
+    {
+      "id": 3638,
+      "slug": "cierre-contable-2026",
+      "name": "cierre contable 2026",
+      "count": 5
+    },
+    {
+      "id": 3754,
+      "slug": "decreto-1419-de-2026",
+      "name": "decreto 1419 de 2026",
+      "count": 5
+    },
+    {
+      "id": 2415,
+      "slug": "informacion-exogena-2026",
+      "name": "información exógena 2026",
+      "count": 4
+    },
+    {
+      "id": 2541,
+      "slug": "resolucion-000227-de-2025",
+      "name": "Resolución 000227 de 2025",
+      "count": 4
+    },
+    {
+      "id": 2678,
+      "slug": "muisca",
+      "name": "Muisca",
+      "count": 4
+    },
+    {
+      "id": 2696,
+      "slug": "devolucion-saldo-a-favor",
+      "name": "devolución saldo a favor",
+      "count": 4
+    },
+    {
+      "id": 2767,
+      "slug": "formato-1001",
+      "name": "formato 1001",
+      "count": 4
+    },
+    {
+      "id": 2805,
+      "slug": "articulo-689-3-et",
+      "name": "artículo 689-3 ET",
+      "count": 4
+    },
+    {
+      "id": 2806,
+      "slug": "firmeza-declaracion-renta",
+      "name": "firmeza declaración renta",
+      "count": 4
+    },
+    {
+      "id": 3044,
+      "slug": "declaracion-de-renta-personas-naturales-2026",
+      "name": "declaración de renta personas naturales 2026",
+      "count": 4
+    },
+    {
+      "id": 3373,
+      "slug": "utilidad-depurada",
+      "name": "utilidad depurada",
+      "count": 4
+    },
+    {
+      "id": 49,
+      "slug": "negocio-en-marcha",
+      "name": "negocio en marcha",
+      "count": 4
+    },
+    {
+      "id": 68,
+      "slug": "contador-publico",
+      "name": "contador público",
+      "count": 4
+    },
+    {
+      "id": 83,
+      "slug": "niif-plenas",
+      "name": "NIIF plenas",
+      "count": 4
+    },
+    {
+      "id": 119,
+      "slug": "inventarios",
+      "name": "inventarios",
+      "count": 4
+    },
+    {
+      "id": 128,
+      "slug": "calendario-informacion-exogena-ano-gravable-2024",
+      "name": "calendario información exógena año gravable 2024",
+      "count": 4
+    },
+    {
+      "id": 172,
+      "slug": "informacion-exogena-2024-2",
+      "name": "información exógena 2024",
+      "count": 4
+    },
+    {
+      "id": 243,
+      "slug": "tabla-de-retencion-en-la-fuente",
+      "name": "tabla de retención en la fuente",
+      "count": 4
+    },
+    {
+      "id": 291,
+      "slug": "perdidas-fiscales",
+      "name": "pérdidas fiscales",
+      "count": 4
+    }
+  ]
+}
