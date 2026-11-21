@@ -58,13 +58,15 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
    SENA e ICBF son conceptos distintos, con bases y topes distintos. Siempre desglosado.
 2. **Sumar la carga parafiscal en un solo porcentaje sin desglose.** El total solo se publica con su
    composición y con el supuesto de exoneración (o su ausencia).
-3. **Presentar la exoneración del art. 108 de la Ley 1607 de 2012 como total.** Exonera salud (8,5 %),
-   SENA (2 %) e ICBF (3 %) por trabajadores que devenguen **menos de 10 SMMLV**, con condiciones.
+3. **Presentar la exoneración como total.** El art. 114-1 del Estatuto Tributario (creado por el
+   art. 108 de la Ley 1607 de 2012) exonera salud (8,5 %), SENA (2 %) e ICBF (3 %) por trabajadores
+   que devenguen **menos de 10 SMMLV**; **no** exonera pensión, ARL ni caja de compensación.
 4. **Citar la jornada de 2023 como vigente.** Desde el **15 de julio de 2026** la jornada máxima
    ordinaria es de **42 horas semanales**.
-5. **Presentar el recargo nocturno como «en transición».** El 35 % rige desde 2003; lo que cambió por
-   la Ley 2101 de 2021 es el **inicio de la hora nocturna (7:00 p.m.)** y el recargo dominical/festivo
-   (90 % desde el 01-07-2026).
+5. **Presentar el recargo nocturno como «en transición».** El 35 % rige desde 2003; lo que cambió es
+   el **inicio de la hora nocturna (7:00 p.m.)** desde el **25-12-2025** y el recargo dominical y
+   festivo (90 % desde el 01-07-2026), ambos por la **Ley 2466 de 2025**. Atribuir el cambio de hora a
+   la Ley 2101 de 2021 —que solo redujo la jornada— es error factual.
 6. **Usar «UVT» y «salario mínimo» como sinónimos**, o calcular topes en UVT con la UVT de otro año.
 7. **Confundir IVA generado, descontable y a pagar.** Y llamar «costo» al IVA.
 8. **Decir que la retención en la fuente «es un impuesto».** Es un pago anticipado que se descuenta en
@@ -76,6 +78,10 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
 11. **Publicar un dato en ⛔ o con 🟨 sin la condición.** Si la cifra no es ✅, se nombra la figura.
 12. **Presentar el Régimen Simple como un régimen «sin impuestos».** Sustituye renta e ICA por una
     tarifa única por grupo de actividad, con anticipos bimestrales.
+13. **Usar el tope conjunto de 5.040 UVT.** Desde el año gravable 2023 el art. 336 ET fija **1.340 UVT**
+    (40 % de la renta líquida) como límite conjunto de deducciones y rentas exentas.
+14. **Decir que la exógena vence en febrero.** Vence entre abril y junio, según el último dígito del
+    NIT; y el calendario del año gravable 2026 no está publicado a noviembre de 2026.
 
 ---
 
@@ -91,8 +97,6 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
   <https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0193_2024.htm>
 - **UVT 2026 — metodología** — El ajuste anual de la UVT se hace por la variación del IPC de ingresos medios certificada por el DANE; para 2026 el IPC de 'clase media' certificado fue 5,17%. *(norma: 2025-12-15)* 🟨
   <https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0238_2025.htm>
-- **Renta — tope de 5.040 UVT (dato desactualizado)** — El límite conjunto de deducciones y rentas exentas ya NO es de 5.040 UVT: desde el año gravable 2023 el art. 336 ET fija 1.340 UVT (40%). *(norma: 2022-12-13)* 🟨
-  <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm#336>
 
 ### 2.2 IVA
 
@@ -531,13 +535,9 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
 Estos datos no se pudieron confirmar en fuente primaria al 21-11-2026. No se
 escriben: si el artículo los necesita, la tarea se bloquea hasta verificarlos.
 
-- ⛔ **ReTEICA (retención de ICA)** (Tributario — renta, IVA, retenciones y régimen simple) — No se pudo verificar tarifa de ReTEICA para Bogotá ni Medellín en fuente oficial del listado permitido. · intento: <>
+- ⛔ **Renta — tope de 5.040 UVT (dato desactualizado)** (Tributario — renta, IVA, retenciones y régimen simple) — El límite conjunto de deducciones y rentas exentas ya NO es de 5.040 UVT: desde el año gravable 2023 el art. 336 ET fija 1.340 UVT (40%). · intento: <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm#336>
 - ⛔ **ReTEICA (retención de ICA)** (Tributario — renta, IVA, retenciones y régimen simple) — No se pudo verificar tarifa de ReTEICA para Bogotá ni Medellín en fuente oficial del listado permitido. · intento: <>
 - ⛔ **SAS: obligación de revisor fiscal** (Societario, contable y formalización) — No se pudo verificar si una SAS está obligada a tener revisor fiscal por el solo hecho de ser 'sociedad por acciones' (art. 203 del Código de Comercio) o solo cuando supera los topes de la Ley 43 de 1990. · intento: <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102>
 - ⛔ **Matrícula mercantil: monto exacto de la tarifa 2026** (Societario, contable y formalización) — No fue posible verificar el valor en pesos ni los rangos exactos de la tabla tarifaria vigente para 2026. · intento: <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76608>
-- ⛔ **SAS: obligación de revisor fiscal** (Societario, contable y formalización) — No se pudo verificar si una SAS está obligada a tener revisor fiscal por el solo hecho de ser 'sociedad por acciones' (art. 203 del Código de Comercio) o solo cuando supera los topes de la Ley 43 de 1990. · intento: <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41102>
-- ⛔ **Matrícula mercantil: monto exacto de la tarifa 2026** (Societario, contable y formalización) — No fue posible verificar el valor en pesos ni los rangos exactos de la tabla tarifaria vigente para 2026. · intento: <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76608>
-- ⛔ **Información exógena · calendario del año gravable 2026** (Procedimiento tributario, facturación y sanciones) — A noviembre de 2026 la DIAN no ha publicado un calendario propio de exógena para el año gravable 2026 (que se reporta en 2027); la página de Calendario Exógena solo ofrece pestañas hasta 'Vigencia 2025'. · intento: <https://www.dian.gov.co/impuestos/sociedades/ExogenaTributaria/CalendarioExogena/Paginas/default.aspx>
-- ⛔ **Régimen SIMPLE · agrupación de pagos** (Procedimiento tributario, facturación y sanciones) — No se encontró en el Estatuto Tributario ni en el DUR 1625 de 2016 una figura de 'agrupación de pagos' del SIMPLE distinta de la obligación de reportar en el recibo electrónico bimestral los ingresos por cada municipio o distrito. · intento: <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm>
 - ⛔ **Información exógena · calendario del año gravable 2026** (Procedimiento tributario, facturación y sanciones) — A noviembre de 2026 la DIAN no ha publicado un calendario propio de exógena para el año gravable 2026 (que se reporta en 2027); la página de Calendario Exógena solo ofrece pestañas hasta 'Vigencia 2025'. · intento: <https://www.dian.gov.co/impuestos/sociedades/ExogenaTributaria/CalendarioExogena/Paginas/default.aspx>
 - ⛔ **Régimen SIMPLE · agrupación de pagos** (Procedimiento tributario, facturación y sanciones) — No se encontró en el Estatuto Tributario ni en el DUR 1625 de 2016 una figura de 'agrupación de pagos' del SIMPLE distinta de la obligación de reportar en el recibo electrónico bimestral los ingresos por cada municipio o distrito. · intento: <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm>

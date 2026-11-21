@@ -71,16 +71,29 @@ def cargar_corpus():
     Se guarda también cada línea por separado: así el reporte puede decir en qué
     archivo y en qué línea está respaldada la afirmación, que es lo que permite
     revisarla a mano cuando haga falta.
+
+    **Las secciones de prohibiciones del archivo normativo NO entran al corpus.** Ese texto
+    documenta justo las cifras que no se pueden publicar («el tope ya no es 5.040 UVT», «la
+    exoneración no está en el art. 108»); si se indexara, el verificador respaldaría el error que la
+    propia nota corrige. El productor las lee; el verificador no las acepta como fuente.
     """
     por_linea, completo = [], []
     for rel in FUENTES_DE_VERDAD:
         ruta = os.path.join(HOME, rel)
         if not os.path.exists(ruta):
             continue
+        lineas, en_prohibicion = [], False
         for n, linea in enumerate(open(ruta, encoding="utf-8", errors="ignore"), 1):
+            if linea.startswith("## "):
+                bajo = linea.lower()
+                en_prohibicion = ("proh" in bajo and ("error" in bajo or "publicar" in bajo))
+                continue
+            if en_prohibicion:
+                continue
+            lineas.append((n, linea))
             if linea.strip():
                 por_linea.append((normalizar(linea), rel, n))
-        completo.append((normalizar(open(ruta, encoding="utf-8", errors="ignore").read()), rel, 0))
+        completo.append((normalizar(" ".join(l for _, l in lineas)), rel, 0))
     return por_linea, completo
 
 
@@ -107,6 +120,12 @@ PATRONES = [
     ("ley",        re.compile(r"Ley\s+(?:N\.?[°º]\s*)?\d{3,}", re.I)),
     ("articulo",   re.compile(r"art[íi]culos?\s+\d+[\w\-]*(?:\s+(?:bis|ter))?", re.I)),
     ("factor",     re.compile(r"factor\s+(?:de\s+)?\d+[.,]\d+", re.I)),
+    # Los topes colombianos se expresan en UVT y en salarios mínimos, no en porcentajes: sin estos
+    # dos patrones, «el tope conjunto es de 5.040 UVT» no era una afirmación verificable y una cifra
+    # superada desde 2023 pasaba la compuerta sin que nadie la mirara.
+    ("uvt",        re.compile(r"\d[\d.,]*\s*UVT\b", re.I)),
+    ("smmlv",      re.compile(r"\d[\d.,]*\s*(?:SMMLV|salarios?\s+m[íi]nimos?(?:\s+legales?)?)", re.I)),
+    ("uvb",        re.compile(r"\d[\d.,]*\s*UVB\b", re.I)),
 ]
 
 

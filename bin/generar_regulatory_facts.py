@@ -118,13 +118,15 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
    SENA e ICBF son conceptos distintos, con bases y topes distintos. Siempre desglosado.
 2. **Sumar la carga parafiscal en un solo porcentaje sin desglose.** El total solo se publica con su
    composición y con el supuesto de exoneración (o su ausencia).
-3. **Presentar la exoneración del art. 108 de la Ley 1607 de 2012 como total.** Exonera salud (8,5 %),
-   SENA (2 %) e ICBF (3 %) por trabajadores que devenguen **menos de 10 SMMLV**, con condiciones.
+3. **Presentar la exoneración como total.** El art. 114-1 del Estatuto Tributario (creado por el
+   art. 108 de la Ley 1607 de 2012) exonera salud (8,5 %), SENA (2 %) e ICBF (3 %) por trabajadores
+   que devenguen **menos de 10 SMMLV**; **no** exonera pensión, ARL ni caja de compensación.
 4. **Citar la jornada de 2023 como vigente.** Desde el **15 de julio de 2026** la jornada máxima
    ordinaria es de **42 horas semanales**.
-5. **Presentar el recargo nocturno como «en transición».** El 35 % rige desde 2003; lo que cambió por
-   la Ley 2101 de 2021 es el **inicio de la hora nocturna (7:00 p.m.)** y el recargo dominical/festivo
-   (90 % desde el 01-07-2026).
+5. **Presentar el recargo nocturno como «en transición».** El 35 % rige desde 2003; lo que cambió es
+   el **inicio de la hora nocturna (7:00 p.m.)** desde el **25-12-2025** y el recargo dominical y
+   festivo (90 % desde el 01-07-2026), ambos por la **Ley 2466 de 2025**. Atribuir el cambio de hora a
+   la Ley 2101 de 2021 —que solo redujo la jornada— es error factual.
 6. **Usar «UVT» y «salario mínimo» como sinónimos**, o calcular topes en UVT con la UVT de otro año.
 7. **Confundir IVA generado, descontable y a pagar.** Y llamar «costo» al IVA.
 8. **Decir que la retención en la fuente «es un impuesto».** Es un pago anticipado que se descuenta en
@@ -136,6 +138,10 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
 11. **Publicar un dato en ⛔ o con 🟨 sin la condición.** Si la cifra no es ✅, se nombra la figura.
 12. **Presentar el Régimen Simple como un régimen «sin impuestos».** Sustituye renta e ICA por una
     tarifa única por grupo de actividad, con anticipos bimestrales.
+13. **Usar el tope conjunto de 5.040 UVT.** Desde el año gravable 2023 el art. 336 ET fija **1.340 UVT**
+    (40 % de la renta líquida) como límite conjunto de deducciones y rentas exentas.
+14. **Decir que la exógena vence en febrero.** Vence entre abril y junio, según el último dígito del
+    NIT; y el calendario del año gravable 2026 no está publicado a noviembre de 2026.
 
 ---
 """
@@ -175,7 +181,8 @@ def main():
         for nombre_sec, claves in secciones:
             sel = [h for i, h in enumerate(hechos)
                    if i not in usados and encaja(h["tema"], claves)
-                   and str(h.get("estado")).upper() != "NO_VERIFICABLE"]
+                   and str(h.get("estado")).upper() != "NO_VERIFICABLE"
+                   and "desactualiz" not in str(h.get("tema", "")).lower()]
             if not sel:
                 continue
             partes.append(f"\n### {numero}.{secciones.index((nombre_sec, claves)) + 1} {nombre_sec}\n")
@@ -186,7 +193,10 @@ def main():
         if resto:
             partes.append(f"\n### {numero}.{len(secciones) + 1} Otros datos verificados\n")
             for h in resto:
-                if str(h.get("estado")).upper() == "NO_VERIFICABLE":
+                # Un dato que el propio corpus marca como superado no entra como cifra publicable:
+                # si quedara en el archivo, el verificador respaldaría justo el error que corrige.
+                if (str(h.get("estado")).upper() == "NO_VERIFICABLE"
+                        or "desactualiz" in str(h.get("tema", "")).lower()):
                     prohibidos.append((titulo, h))
                 else:
                     partes.append(linea(h))
@@ -196,7 +206,12 @@ def main():
     if prohibidos:
         partes.append("Estos datos no se pudieron confirmar en fuente primaria al 21-11-2026. No se\n"
                       "escriben: si el artículo los necesita, la tarea se bloquea hasta verificarlos.\n")
+        vistos = set()
         for titulo, h in prohibidos:
+            clave = (h.get("tema"), str(h.get("dato"))[:80])
+            if clave in vistos:
+                continue
+            vistos.add(clave)
             partes.append(f"- ⛔ **{h['tema']}** ({titulo}) — {h.get('dato')} · intento: "
                           f"<{h.get('fuente_url')}>")
     else:

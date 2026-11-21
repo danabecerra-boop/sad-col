@@ -93,11 +93,13 @@ UTM: `utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col-<tema>-<slu
 
 - **No existe una tasa única de seguridad social**: salud 12,5 %, pensión 16 %, ARL por nivel de
   riesgo, caja 4 %, SENA 2 %, ICBF 3 %, con bases y topes distintos. Siempre desglosado.
-- **La exoneración del art. 108 de la Ley 1607 de 2012** exonera unos aportes y no otros.
+- **La exoneración del art. 114-1 del Estatuto Tributario** (art. 108 de la Ley 1607 de 2012) exonera
+  salud, SENA e ICBF —no pensión, ARL ni caja— por trabajadores que devenguen menos de 10 SMMLV.
 - **IVA generado ≠ IVA descontable ≠ IVA a pagar**; la retención no es impuesto final.
 - **UVT ≠ salario mínimo ≠ auxilio de transporte**; la UVT cambia por resolución anual.
-- **Jornada y recargo nocturno están en transición** (Ley 2101 de 2021): se dice la fecha de cada
-  tramo.
+- **Jornada de 42 horas desde el 15-07-2026** (Ley 2101 de 2021) y **hora nocturna desde las 7:00
+  p.m.** desde el 25-12-2025 (Ley 2466 de 2025), con recargo dominical del 90 % desde julio de 2026:
+  son dos normas distintas y se citan por separado.
 - **Un proyecto de ley no es una norma**: se declara su etapa legislativa.
 
 ## Comandos

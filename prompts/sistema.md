@@ -85,15 +85,19 @@ Casos que se equivocan siempre en Colombia:
 - **No existe «la tasa de seguridad social».** Salud (12,5 %), pensión (16 %), ARL (según nivel de
   riesgo), caja de compensación (4 %), SENA (2 %) e ICBF (3 %) son conceptos distintos, con bases y
   topes distintos. Nunca se publica un total sin desglose ni se presenta como una sola tasa.
-- **La exoneración del artículo 108 de la Ley 1607 de 2012** exonera unos aportes y no otros: se
-  declara exactamente cuáles y con qué requisito (trabajadores que devenguen menos de 10 SMMLV).
+- **La exoneración del artículo 114-1 del Estatuto Tributario** (creada por el art. 108 de la Ley 1607
+  de 2012) exonera unos aportes y no otros: se declara exactamente cuáles (salud 8,5 %, SENA 2 %,
+  ICBF 3 %) y con qué requisito (trabajadores que devenguen menos de 10 SMMLV). No exonera pensión,
+  ARL ni caja de compensación.
 - **IVA generado ≠ IVA descontable ≠ IVA a pagar.** Y el IVA no es un costo: es un impuesto
   trasladado.
 - **La retención en la fuente no es un impuesto final**: es un anticipo, y se descuenta en la
   declaración de renta.
 - **UVT ≠ salario mínimo ≠ auxilio de transporte.** La UVT cambia cada año por resolución de la DIAN.
-- **La jornada y el recargo nocturno están en transición (Ley 2101 de 2021).** Se dice la fecha de
-  entrada en vigor de cada tramo; citar la jornada de 2023 como vigente en 2026 es error factual.
+- **La jornada bajó a 42 horas semanales el 15 de julio de 2026** (gradualidad de la Ley 2101 de
+  2021, ya completa) **y la hora nocturna empieza a las 7:00 p.m.** desde el 25 de diciembre de 2025
+  por la **Ley 2466 de 2025**, que también subió el recargo dominical/festivo al 90 % desde julio de
+  2026. Son dos normas distintas: atribuir el cambio de hora a la Ley 2101 es error factual.
 - **Renta líquida ≠ renta gravable ≠ impuesto a cargo.** Y «renta líquida gravable» no es sinónimo de
   «ganancia ocasional».
 - **Régimen Simple no es un régimen «sin impuestos»**: sustituye renta e ICA por una tarifa única por
