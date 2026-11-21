@@ -96,8 +96,10 @@ def revisar(pid, draft_path=None):
     es_revision = draft_path and "revision" in (post.get("slug") or "")
     print(f"{OK if nwp else MAL} bloques wp:    : {nwp}"
           + ("" if nwp else "   ← HTML crudo, no bloques de WordPress"))
-    print(f"{OK if post.get('featured_media') else MAL} "
-          f"(sin imagen destacada el borrador NO cumple el estándar)")
+    tiene_img = bool(post.get("featured_media"))
+    print(f"{OK if tiene_img else MAL} imagen destacada: "
+          f"{post.get('featured_media') or '— NINGUNA'}"
+          + ("" if tiene_img else "   ← sin imagen destacada el borrador NO cumple el estándar"))
 
     rm = get_rankmath(wp, pid)
     print(f"\n【 Rank Math 】")

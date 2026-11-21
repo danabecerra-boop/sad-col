@@ -627,11 +627,13 @@ def cmd_draft(wp: WordPress, path: str, dry_run: bool, estado: str = "draft") ->
               f"{json.dumps(res_rm, ensure_ascii=False)[:240]}")
         print("    Entregar a mano: título, descripción y focus keyword.")
 
-    # El extracto debe reflejar la meta descripción vigente. Si el borrador se edita
-    # DESPUÉS de publicar (p. ej. al corregir la keyword), el extracto queda viejo.
-    if dm and (back.get("excerpt", {}).get("raw") or "").strip() != dm.strip():
-        st_e, _ = wp._req("POST", f"/posts/{pid}", {"excerpt": dm})
-        print(f"  extracto re-sincronizado con la meta descripción (HTTP {st_e})")
+    # El extracto de WordPress es el SUMARIO de la pieza, no la meta descripción: son dos textos
+    # distintos que se muestran en lugares distintos. Sincronizarlo con la meta dejaba a la pieza
+    # sin sumario y hacía que `verificar.py` reportara una discrepancia falsa en cada corrida.
+    extracto = (draft.get("sumario") or dm or "").strip()
+    if extracto and (back.get("excerpt", {}).get("raw") or "").strip() != extracto:
+        st_e, _ = wp._req("POST", f"/posts/{pid}", {"excerpt": extracto})
+        print(f"  extracto re-sincronizado con el sumario (HTTP {st_e})")
 
     # Purga de caché: escribir meta directamente no dispara save_post.
     st_c, res_c = wp._req_root("POST", "/rankmath/v1/toolsAction",

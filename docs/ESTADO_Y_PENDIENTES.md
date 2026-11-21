@@ -19,6 +19,7 @@ Actualizado: **21 de noviembre de 2026** · Owner: Dana Becerra (Content Manager
 | **Fuentes oficiales** | 15 URLs verificadas con HTTP real y su condición anotada (RSS o no); Secretaría del Senado y SUIN-Juriscol no responden desde esta red y quedan registradas |
 | **Landings de producto** | 5 responden 200 (`/colombia/`, contabilidad, facturación electrónica, nómina, POS); 2 dan 404 (software-contable, plan-contable) y el QA las bloquea |
 | **Purga de la semántica heredada** | `decidir.py` traía detectores de formularios dominicanos y tasas de Costa Rica, y un `RE_CARGAS` que marcaba SRL/SFS/AFP; reescrito para Colombia. `auditar.py`, `imagen.py`, `ingesta.py`, `paretos.py` y `pipeline.py` también |
+| **Pieza real de punta a punta** | Borrador **16038** publicado como `draft`: 4.747 palabras, 19 H2, 15 módulos, imagen destacada **16040**, Rank Math (14 campos + BlogPosting/FAQPage), extracto = sumario y `verificar.py` sin una sola discrepancia. Las 12 URLs del artículo devuelven 200 y la aritmética de los 21 cálculos se recomprobó a mano. La URL viva 6450 **no se tocó**. |
 | **Secretos** | 70 archivos versionados, `.env` fuera del repo y el escáner de secretos en verde |
 
 ---
