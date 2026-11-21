@@ -32,22 +32,6 @@ skills/alegra-insights-usuarios/
 skills/regulatory-analysis/
 
 # Datos por corrida
-data/drafts/
-data/auditoria/*.json
-data/imagenes/
-data/estado.json
-data/plan_editorial.json
-data/plan_del_dia.json
-data/tareas_entrantes.json
-data/.gsc_token.json
-logs/
-tmp/
-
-# Skills de Alegra ajenas a este pipeline
-skills/alegra-base/
-skills/alegra-core-features-intelligence/
-skills/alegra-insights-usuarios/
-skills/regulatory-analysis/
 data/avisos_enviados.jsonl
 data/imagenes_usadas.json
 data/escenas_imagen.json
