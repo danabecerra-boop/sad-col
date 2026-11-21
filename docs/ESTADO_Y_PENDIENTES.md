@@ -20,15 +20,15 @@ Actualizado: **21 de noviembre de 2026** · Owner: Dana Becerra (Content Manager
 | **Landings de producto** | 5 responden 200 (`/colombia/`, contabilidad, facturación electrónica, nómina, POS); 2 dan 404 (software-contable, plan-contable) y el QA las bloquea |
 | **Purga de la semántica heredada** | `decidir.py` traía detectores de formularios dominicanos y tasas de Costa Rica, y un `RE_CARGAS` que marcaba SRL/SFS/AFP; reescrito para Colombia. `auditar.py`, `imagen.py`, `ingesta.py`, `paretos.py` y `pipeline.py` también |
 | **Pieza real de punta a punta** | Borrador **16038** publicado como `draft`: 4.747 palabras, 19 H2, 15 módulos, imagen destacada **16040**, Rank Math (14 campos + BlogPosting/FAQPage), extracto = sumario y `verificar.py` sin una sola discrepancia. Las 12 URLs del artículo devuelven 200 y la aritmética de los 21 cálculos se recomprobó a mano. La URL viva 6450 **no se tocó**. |
+| **Aviso al canal** | Webhook de SAD MEX/DOM configurado y probado con el aviso real del borrador 16038: **HTTP 200**. |
 | **Secretos** | 70 archivos versionados, `.env` fuera del repo y el escáner de secretos en verde |
 
 ---
 
 ## 🔴 Lo que falta para que corra solo
 
-1. **Webhook de Google Chat de SAD Colombia** (`GCHAT_WEBHOOK_SADCOL`). Está vacío: el pipeline
-   publica igual, pero `notificar.py` avisa por consola que el mensaje **no** se envió. Es el único
-   insumo que depende de Dana.
+1. ~~Webhook de Google Chat~~ **resuelto**: es el mismo espacio que SAD MEX y SAD DOM. Configurado y
+   probado con un envío real (HTTP 200).
 2. **Radar normativo**: este bundle no vigila normas. Hay que dar de alta `CO` en el agente de
    monitoreo multi-país (skill `radar-normativo-agente`) para que deje tareas en `data/inbox/`.
 3. **Despliegue**: repo privado + `deploy/instalar_jobs.sh` en el servidor (ver `docs/COOLIFY.md`).

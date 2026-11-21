@@ -58,25 +58,28 @@ def mensaje(tarea, draft, qa, estado, tipo="ok", detalle=None):
     sem = (draft.get("semaforo") or "AMARILLO").upper()
     ico, nombre, nota = SEMAFORO.get(sem, SEMAFORO["AMARILLO"])
     accion = (draft.get("accion") or "").lower()
-    # Una tarea de ACTUALIZAR no deja borrador: el contenido se aplica al post vivo.
-    # El aviso tiene que decir eso, o la owner recibe «borrador listo» de algo que ya
-    # está publicado y no encuentra el borrador por ningún lado (pasó el 22-10-2026).
-    aplicado_vivo = accion in ("actualizar", "actualiza", "refresh") and bool(
-        draft.get("wp_post_id") or (tarea or {}).get("wp_post_id"))
-    titulo = draft.get("h1") or tarea.get("titulo") or "(sin título)"
-    slug = draft.get("slug") or tarea.get("slug") or ""
-    # en una revisión el slug real lleva sufijo; se muestra el que quedó en WordPress
+
+    # El desenlace se lee del ESTADO CONFIRMADO (lo que devolvió el CMS al escribir), nunca de
+    # `accion`. Una tarea de ACTUALIZAR apunta a un post vivo pero el pipeline puede haber dejado un
+    # borrador: derivar el mensaje de la intención anunciaba «PUBLICADO» sobre un draft, y entonces
+    # la owner deja de revisar justo lo que le dijeron que ya estaba al aire.
+    pub = None
     if estado and estado.get("publicaciones"):
-        ult = estado["publicaciones"][-1]
-        if str(ult.get("task_id")) == str(draft.get("tarea_id")) and ult.get("slug"):
-            slug = ult["slug"]
-    pid = draft.get("wp_post_id") or (tarea or {}).get("wp_post_id")
-    # Si la publicación ya ocurrió, el id real está en estado.json
-    if estado and estado.get("publicaciones"):
-        for pub in reversed(estado["publicaciones"]):
-            if str(pub.get("task_id")) == str(draft.get("tarea_id")):
-                pid = draft.get("wp_post_id") or pub.get("wp_post_id") or pid
+        for p in reversed(estado["publicaciones"]):
+            if str(p.get("task_id")) == str(draft.get("tarea_id")):
+                pub = p
                 break
+    confirmado = str((pub or {}).get("estado") or "").lower()
+    vivo_id = draft.get("wp_post_id") or (tarea or {}).get("wp_post_id")
+    aplicado_vivo = confirmado in ("publish", "publicado", "publicada", "actualizado_vivo") and bool(vivo_id)
+    es_borrador = confirmado in ("draft", "borrador") or (pub is None)
+    titulo = draft.get("h1") or (tarea or {}).get("titulo") or "(sin título)"
+    slug = draft.get("slug") or (tarea or {}).get("slug") or ""
+    # en una revisión el slug real lleva sufijo; se muestra el que quedó en WordPress
+    if pub and pub.get("slug"):
+        slug = pub["slug"]
+    # El id del mensaje es el del post que se escribió: en un borrador NO es el id vivo.
+    pid = (pub or {}).get("wp_post_id") or (draft.get("wp_post_id") if aplicado_vivo else None)
 
     L.append(f"{ico} *SAD COL · Artículo actualizado en vivo*" if aplicado_vivo
              else f"{ico} *SAD COL · Borrador listo para su revisión*")
@@ -131,6 +134,10 @@ def mensaje(tarea, draft, qa, estado, tipo="ok", detalle=None):
         if pid:
             L.append(f"*Editar:* {BASE}/wp-admin/post.php?post={pid}&action=edit")
     elif pid:
+        if accion in ("actualizar", "actualiza", "refresh", "consolidar") and vivo_id:
+            L.append(f"⚠️ *La URL viva no se tocó*: el post {vivo_id} sigue como estaba. "
+                     f"El contenido nuevo está en el borrador de arriba.")
+            L.append("")
         L.append(f"*Revise el borrador aquí:*")
         L.append(f"{BASE}/wp-admin/post.php?post={pid}&action=edit")
     else:
