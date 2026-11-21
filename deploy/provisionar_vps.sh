@@ -102,8 +102,10 @@ ufw --force reset >/dev/null 2>&1 || true
 ufw default deny incoming >/dev/null
 ufw default allow outgoing >/dev/null
 ufw allow 22/tcp comment 'ssh' >/dev/null
+# El 22 está filtrado desde la red de trabajo de la owner; el 2222 es la vía de entrada.
+ufw allow 2222/tcp comment 'ssh alt' >/dev/null
 ufw --force enable >/dev/null
-ok "solo 22/tcp abierto"
+ok "22 y 2222 abiertos (el 22 está filtrado en la red de origen)"
 
 cat <<FIN
 
