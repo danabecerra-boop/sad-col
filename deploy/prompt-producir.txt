@@ -112,3 +112,8 @@ Devuelve maximo 15 lineas: tarea, cola de origen, keyword, semaforo QA, afirmaci
     Con: el numero o nombre de la norma, si quedo PUBLICADA (con el enlace) o EN BORRADOR, el semaforo, y si quedo en borrador, por que — en una linea. Maximo 6 lineas.
 
   · Si la tarea era de Cola 0, Cola 2 o Cola 3 (paretos, refrescos, huecos de keyword): NO mandes nada. Es trabajo de rutina y Dana ya pidio no recibir un aviso por cada pieza.
+
+(HERRAMIENTAS EN CRON) Corres sin nadie delante, así que Hermes BLOQUEA los comandos peligrosos: `execute_code` y los heredocs (`<<EOF`, `python - <<PY`) no se pueden aprobar y se rechazan. Medido el 21-11-2026 en la primera corrida del servidor: el productor perdió dos pasos así. Reglas:
+  · Usa `bin/py scripts/<script>.py ...` con argumentos, nunca un heredoc.
+  · Para escribir el borrador, usa la herramienta de escritura de archivos sobre `data/drafts/<task>.json`.
+  · Si necesitas inspeccionar algo, `grep`, `head` o `bin/py scripts/... --json`; nada de shells anidados.
