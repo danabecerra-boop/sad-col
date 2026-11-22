@@ -91,16 +91,19 @@ def es_ruido(titulo):
     return any(r in t for r in RUIDO)
 
 
+MESES_RE = ("enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+            "septiembre|setiembre|octubre|noviembre|diciembre")
+
+
 def sin_fechas(titulo):
-    """El slug del competidor trae la fecha de su nota («en septiembre de 2023…»). Nuestro
-    artículo es perenne: la fecha lo vuelve obsoleto el mes siguiente."""
-    t = titulo
-    t = re.sub(r"(en |del |de )?(el )?\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
-               r"septiembre|setiembre|octubre|noviembre|diciembre) de \d{4}", "", t, flags=re.I)
-    t = re.sub(r"(en |durante |para )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
-               r"septiembre|setiembre|octubre|noviembre|diciembre) de \d{4}", "", t, flags=re.I)
-    t = re.sub(r"(19|20)\d{2}", "", t)
-    t = re.sub(r"^(en|del|de|para|durante)\s+", "", t.strip(), flags=re.I)
+    """El slug del competidor trae la fecha de su nota («en septiembre de 2023...»). Nuestro
+    articulo es perenne: la fecha lo vuelve obsoleto el mes siguiente."""
+    t = str(titulo)
+    t = re.sub(r"(?:\b(?:en|del|de)\s+)?\b\d{1,2}\s+de\s+(?:" + MESES_RE + r")\s+de\s+\d{4}",
+               " ", t, flags=re.I)
+    t = re.sub(r"(?:\b(?:en|durante|para)\s+)?\b(?:" + MESES_RE + r")\s+de\s+\d{4}", " ", t, flags=re.I)
+    t = re.sub(r"\b(?:19|20)\d{2}\b", " ", t)
+    t = re.sub(r"^(?:en|del|de|para|durante)\s+", "", t.strip(), flags=re.I)
     t = re.sub(r"\s{2,}", " ", t).strip(" ,.;-")
     return t
 
