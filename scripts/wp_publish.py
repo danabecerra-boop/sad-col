@@ -496,6 +496,33 @@ def cmd_draft(wp: WordPress, path: str, dry_run: bool, estado: str = "draft") ->
             print("  Anti-canibalización: no se sobrescribe contenido vivo.")
             return 2
 
+    # Compuerta de tema (no solo de slug): crear una URL nueva sobre un tema que ya tiene pieza
+    # viva canibaliza las dos — compiten por la misma consulta y ninguna gana. El filtro por slug
+    # no lo detecta porque son slugs distintos. Medido el 21-11-2026: el portal tenía dos piezas
+    # sobre la Resolución DIAN 000012 de 2026 (14017 y 14392).
+    if not es_update:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import canibalizacion
+            r = canibalizacion.evaluar(
+                {"titulo": payload.get("title"), "slug": payload.get("slug"),
+                 "keyword_principal": draft.get("keyword_principal") or draft.get("keyword")},
+                categoria_id=draft.get("categoria_id"))
+            v, top = r["veredicto"], r["parecido"]
+            if v == "duplicado" and top:
+                print(f"✗ CANIBALIZACIÓN: ya existe {top['link']}")
+                print(f"  parecido {top['score']} · {top['title'][:80]}")
+                print("  No se crea: se actualiza esa URL (conservando ID y canónica).")
+                return 3
+            if v == "canibaliza" and top:
+                print(f"  ⚠ tema cercano ({top['score']}): {top['link']}")
+                print("  Se crea solo si el artículo se diferencia y enlaza a la existente.")
+            elif v == "libre":
+                print("  ✓ sin pieza que cubra el tema: se puede crear")
+        except Exception as e:
+            print(f"  ! compuerta de canibalización no disponible: {e}", file=sys.stderr)
+            return 4
+
     if dry_run:
         print("— DRY RUN — payload que se enviaría:")
         print(json.dumps({k: (v[:120] + "…" if isinstance(v, str) and len(v) > 120 else v)

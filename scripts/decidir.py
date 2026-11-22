@@ -512,6 +512,16 @@ def cola0_entrantes():
         # actualización. Medido el 21-11-2026: la novedad quedó primera en el plan y el productor
         # produjo otra pieza sin siquiera mencionarla. Aquí se completa lo que el productor necesita.
         keyword = str(t.get("keyword_principal") or titulo)[:110]
+        # Compuerta de canibalización ANTES de planificar: si el portal ya tiene una pieza que
+        # cubre el tema, la novedad se convierte en ACTUALIZAR esa URL en vez de crear otra.
+        try:
+            import canibalizacion
+            ev = canibalizacion.evaluar({"titulo": titulo, "slug": _slug_de(keyword),
+                                         "keyword_principal": keyword})
+        except Exception as e:
+            print(f"  ! canibalización no disponible: {e}", file=sys.stderr)
+            ev = {"veredicto": "libre", "parecido": None}
+        cand = ev.get("parecido") if ev.get("veredicto") == "duplicado" else None
         out.append({
             **t,
             "task_id": t.get("task_id") or f"ext-{i:03d}",
@@ -532,6 +542,19 @@ def cola0_entrantes():
                 f"Norma: {t.get('norma') or '—'} · fuente: {t.get('url_fuente') or '—'}",
             ],
         })
+        if cand:
+            tarea = out[-1]
+            tarea.update({
+                "accion": "ACTUALIZAR",
+                "wp_post_id": cand.get("id"),
+                "url_canonica": cand.get("link"),
+                "slug": cand.get("slug"),
+                "razones": list(tarea.get("razones") or []) + [
+                    f"No se crea URL nueva: {cand.get('link')} ya cubre el tema "
+                    f"(parecido {cand.get('score')}). Se actualiza esa, con su ID y su canónica."],
+            })
+            print(f"  · Cola 0 «{titulo[:60]}» → ACTUALIZAR {cand.get('link')} "
+                  f"(parecido {cand.get('score')})")
     return out
 
 # ---------------------------------------------------------------- decisión

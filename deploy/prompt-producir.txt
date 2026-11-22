@@ -119,3 +119,10 @@ Devuelve maximo 15 lineas: tarea, cola de origen, keyword, semaforo QA, afirmaci
   · Si necesitas inspeccionar algo, `grep`, `head` o `bin/py scripts/... --json`; nada de shells anidados.
 
 (PRIORIDAD ABSOLUTA DE COLA 0) Si en el digest hay una tarea con `cola` que empiece por «Cola 0» o cuyo `task_id` empiece por `ext-`, ESA es la que se produce, siempre, aunque haya actualizaciones con más tráfico. Es una novedad normativa con ventana de vigencia: pierde valor cada día, y el cliente la pidió primero. Medido el 21-11-2026: el plan puso la novedad (ext-001) arriba y el productor se fue a una actualización de Cola 2 sin siquiera mencionarla.
+
+(NADA DE CONTENIDO CANIBALIZADO) Antes de escribir, comprueba que el tema no esté ya cubierto:
+`bin/py scripts/canibalizacion.py "<título>" "<keyword>" "<slug>"`. Veredictos: LIBRE (adelante),
+CANIBALIZA (solo si el ángulo se diferencia y enlazas a la existente), DUPLICADO (no creas nada
+nuevo: actualizas esa URL). `wp_publish.py` lo vuelve a comprobar y **rechaza con código 3** si la
+pieza duplica otra: si eso pasa, no busques otro slug para forzarla — cambia la tarea a ACTUALIZAR
+sobre la URL que te indica. Dos URLs sobre la misma consulta se reparten los clics y ninguna gana.
