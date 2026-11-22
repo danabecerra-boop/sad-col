@@ -105,7 +105,8 @@ def sin_fechas(titulo):
     t = re.sub(r"\b(?:19|20)\d{2}\b", " ", t)
     t = re.sub(r"^(?:en|del|de|para|durante)\s+", "", t.strip(), flags=re.I)
     t = re.sub(r"\s{2,}", " ", t).strip(" ,.;-")
-    return t
+    t = re.sub(r"\s+(?:en|de|del|para|durante|con|por)$", "", t, flags=re.I)
+    return t.strip(" ,.;-")
 
 
 def clave_tema(titulo, k=3):
