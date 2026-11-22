@@ -20,7 +20,16 @@ import subprocess
 import sys
 from datetime import datetime
 
-HOME = os.environ.get("SAD_COL_HOME") or os.path.expanduser("~/sad-col")
+def _resolver_home():
+    """El job corre sin SAD_COL_HOME: el planificador no hereda el entorno del shell. Antes caía en
+    ~/sad-col, que no existe en el servidor, y el barrido fallaba en silencio."""
+    for cand in (os.environ.get("SAD_COL_HOME"), "/opt/sad-col", os.path.expanduser("~/sad-col")):
+        if cand and os.path.isdir(os.path.join(cand, "scripts")):
+            return cand
+    return os.environ.get("SAD_COL_HOME") or "/opt/sad-col"
+
+
+HOME = _resolver_home()
 LOG = os.path.join(HOME, "logs", "competencia.log")
 
 
