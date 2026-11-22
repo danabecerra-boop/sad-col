@@ -32,7 +32,10 @@ UMBRAL_CUBIERTO = 0.30
 # Lo que el competidor publica y no es un artículo de tema: promos, herramientas y eventos.
 RUIDO = ("conferencia", "liquidador", "plantilla", "webinar", "curso", "diplomado", "podcast",
          "revista", "e-book", "ebook", "calculadora", "agenda", "evento", "foro", "capacitacion",
-         "certificacion internacional", "asesoria especializada", "promocion", "descuento")
+         "certificacion internacional", "asesoria especializada", "promocion", "descuento",
+         # Su feed de novedades no es un tema: es un registro diario que nosotros no clonamos.
+         "actualizacion normativa", "boletin de actualizacion", "circular externa", "ultimas noticias",
+         "resumen normativo", "novedades de la semana", "repaso", "normograma", "proyecto de ley")
 MESES = {"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "setiembre", "octubre", "noviembre", "diciembre"}
 # Menos piezas que esto en el clúster = tema suelto, no una línea de contenido.
@@ -141,9 +144,28 @@ def main():
 
     # Agrupar: un tema con 5 piezas en el competidor y 0 nuestras es una línea editorial,
     # no una nota suelta. Se conserva la de mejor señal por clúster.
-    clusters = {}
-    for h in huecos:
-        clusters.setdefault(h["clave"], []).append(h)
+    # Fusión por parecido: la clave por tokens deja separadas variantes del mismo tema
+    # («interés bancario para créditos productivos» vs «interés bancario crédito de consumo»).
+    from canibalizacion import tokens as _tok
+    fusionados, usados = [], set()
+    for i, h in enumerate(huecos):
+        if i in usados:
+            continue
+        grupo = [h]
+        usados.add(i)
+        ti = _tok(h["titulo"])
+        for j in range(i + 1, len(huecos)):
+            if j in usados:
+                continue
+            tj = _tok(huecos[j]["titulo"])
+            if not ti or not tj:
+                continue
+            jac = len(ti & tj) / len(ti | tj)
+            if jac >= 0.5:
+                grupo.append(huecos[j])
+                usados.add(j)
+        fusionados.append(grupo)
+    clusters = {g[0]["clave"]: g for g in fusionados}
     oportunidades = []
     for clave, items in clusters.items():
         items.sort(key=lambda x: x["parecido_sad"])
