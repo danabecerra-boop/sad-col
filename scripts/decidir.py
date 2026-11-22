@@ -559,6 +559,48 @@ def cola0_entrantes():
 
 # ---------------------------------------------------------------- decisión
 
+def cola3b_competencia():
+    """Huecos de competencia: temas que el competidor trabaja y el portal no tiene.
+
+    Los produce `scripts/competencia.py` (sitemaps del competidor contra el corpus vivo). Aquí solo
+    se convierten en tareas de Cola 3. No se crea nada que ya exista: la compuerta de canibalización
+    del productor y de `wp_publish` lo vuelve a comprobar antes de publicar.
+    """
+    ruta = os.path.join(HOME, "data", "oportunidades.json")
+    if not os.path.exists(ruta):
+        return []
+    try:
+        d = json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        return []
+    out = []
+    for i, o in enumerate((d.get("top") or [])[:8], start=1):
+        titulo = (o.get("titulo") or "").strip().rstrip(",.")
+        if len(titulo) < 25:
+            continue
+        n = o.get("piezas_competidor") or 1
+        out.append({
+            "task_id": f"col-comp-{i:03d}",
+            "accion": "CREAR",
+            "cola": "Cola 3 · Hueco de competencia",
+            "urgencia": "ALTA" if n >= 3 else "MEDIA",
+            "titulo": titulo[0].upper() + titulo[1:],
+            "slug": _slug_de(titulo),
+            "keyword_principal": titulo,
+            "categoria_id": categorizar(titulo),
+            "wp_post_id": None, "url_canonica": None, "sesiones_90d": 0,
+            "evidencias": [{"senal": "hueco_de_competencia", "competidor": o.get("competidor"),
+                            "url": o.get("url"), "piezas": n,
+                            "parecido_sad": o.get("parecido_sad")}],
+            "razones": [
+                f"{o.get('competidor') or 'el competidor'} publica {n} pieza(s) sobre este tema "
+                f"y el portal no tiene ninguna (parecido máximo {o.get('parecido_sad')})",
+                f"ejemplo: {o.get('url')}",
+            ],
+        })
+    return out
+
+
 def decidir():
     env = cargar_env()
     ga4 = ga4_paginas()
@@ -791,6 +833,13 @@ def decidir():
     tareas += gaps
     resumen["crear"] = len(gaps)
 
+    # --- Cola 3 · huecos de competencia (sitemaps de Actualícese y demás)
+    comp = cola3b_competencia()
+    if comp:
+        tareas += comp
+        print(f"  Cola 3 · competencia: {len(comp)} huecos con evidencia")
+    resumen["competencia"] = len(comp)
+
     # Orden global de §3 de la skill:
     # --- Qué ya se produjo ----------------------------------------------------------------
     # Cruce de estado.json y los borradores en disco. Se guardan los slugs TAL CUAL, sin
@@ -990,7 +1039,14 @@ def decidir():
         return {k: v for k, v in t.items() if k in CAMPOS_QUE_SIRVEN and v not in (None, "", [], {})}
 
     PENDIENTES_EN_EL_DIGEST = 8
-    pendientes = [_adelgazar(t) for t in tareas if not t.get("ya_producida")][:PENDIENTES_EN_EL_DIGEST]
+    ordenadas = [_adelgazar(t) for t in tareas if not t.get("ya_producida")]
+    pendientes = ordenadas[:PENDIENTES_EN_EL_DIGEST]
+    # Un hueco de competencia no puede quedar enterrado bajo cientos de actualizaciones: si existe,
+    # se reserva el último puesto del digest. Sin esto la Cola 3 no se produciría nunca.
+    if not any(str(p.get("task_id", "")).startswith(("col-comp", "col-cola3")) for p in pendientes):
+        comp = next((p for p in ordenadas if str(p.get("task_id", "")).startswith("col-comp")), None)
+        if comp:
+            pendientes = pendientes[:PENDIENTES_EN_EL_DIGEST - 1] + [comp]
     digest = {
         "generado": plan["generado"],
         "resumen": plan.get("resumen"),
