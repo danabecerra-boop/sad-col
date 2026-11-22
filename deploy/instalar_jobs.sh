@@ -86,7 +86,25 @@ crear_ingesta() {
   fi
 }
 
+# Barrido de competencia: sin modelo. Antes del planificador, para que la Cola 3 tenga datos frescos.
+crear_competencia() {
+  local nombre="sad-col-competencia"
+  if hermes cron list 2>/dev/null | grep -q "$nombre"; then
+    echo "  = $nombre ya existe, no se toca"
+    return 0
+  fi
+  local dir_h="${HERMES_HOME:-$HOME/.hermes}/scripts"
+  mkdir -p "$dir_h"
+  cp "$SAD_COL/deploy/sad-col-competencia.py" "$dir_h/sad-col-competencia.py"
+  if hermes cron create "40 3 * * 1"         "Barrido de competencia: lee los sitemaps de data/competidores.json y escribe data/oportunidades.json para la Cola 3."         --name "$nombre" --script sad-col-competencia.py --no-agent --deliver local >/dev/null 2>&1; then
+    echo "  + $nombre creado  [40 3 * * 1]  (sin modelo)"
+  else
+    echo "  ✗ $nombre FALLÓ — revísalo a mano"
+  fi
+}
+
 crear_ingesta
+crear_competencia
 
 crear "sad-col-plan" "47 4 * * 1-5" \
 "$(cat deploy/prompt-plan.txt)"
