@@ -575,7 +575,7 @@ def cola3b_competencia():
         return []
     out = []
     for i, o in enumerate((d.get("top") or [])[:8], start=1):
-        titulo = (o.get("titulo") or "").strip().rstrip(",.")
+        titulo = (o.get("titulo_limpio") or o.get("titulo") or "").strip().rstrip(",.")
         if len(titulo) < 25:
             continue
         n = o.get("piezas_competidor") or 1

@@ -91,6 +91,20 @@ def es_ruido(titulo):
     return any(r in t for r in RUIDO)
 
 
+def sin_fechas(titulo):
+    """El slug del competidor trae la fecha de su nota («en septiembre de 2023…»). Nuestro
+    artículo es perenne: la fecha lo vuelve obsoleto el mes siguiente."""
+    t = titulo
+    t = re.sub(r"(en |del |de )?(el )?\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+               r"septiembre|setiembre|octubre|noviembre|diciembre) de \d{4}", "", t, flags=re.I)
+    t = re.sub(r"(en |durante |para )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+               r"septiembre|setiembre|octubre|noviembre|diciembre) de \d{4}", "", t, flags=re.I)
+    t = re.sub(r"(19|20)\d{2}", "", t)
+    t = re.sub(r"^(en|del|de|para|durante)\s+", "", t.strip(), flags=re.I)
+    t = re.sub(r"\s{2,}", " ", t).strip(" ,.;-")
+    return t
+
+
 def clave_tema(titulo, k=3):
     """Clave gruesa para agrupar variantes del mismo tema («exógena 2026», «exógena plazos»)."""
     from canibalizacion import tokens
@@ -171,6 +185,8 @@ def main():
         items.sort(key=lambda x: x["parecido_sad"])
         mejor = dict(items[0])
         mejor["piezas_competidor"] = len(items)
+        limpio = sin_fechas(mejor["titulo"])
+        mejor["titulo_limpio"] = limpio if len(limpio) >= 25 else mejor["titulo"]
         mejor["ejemplos"] = [i["url"] for i in items[1:4]]
         oportunidades.append(mejor)
     oportunidades.sort(key=lambda x: (-x["piezas_competidor"], x["parecido_sad"]))
