@@ -60,8 +60,8 @@ REGLA PARA LAS TAREAS DE ACTUALIZAR (leer antes de escribir una sola linea):
 1) ABRE PRIMERO EL ARTICULO VIVO. Lee su contenido real, no el titulo. Lo que ya esta ahi y
    rankea es el activo que la tarea pide defender.
 2) LA VERSION NUEVA NO PUEDE SER MAS CORTA QUE LA VIVA. Un refresh que encoge pierde secciones
-   que ya posicionan. Si el estandar de 1.500-2.800 palabras choca con esto, GANA ESTO: para una
-   URL que ya trae trafico, el piso es lo que mide hoy la viva.
+   que ya posicionan. Para una URL que ya trae trafico, el piso es lo que mide hoy la viva.
+   Y NO HAY TECHO: ver «PROFUNDIDAD» abajo.
 3) RESPETA LOS CAMPOS DE LA TAREA: "que_no_tocar" dice que NO tocar; "rol_editorial" y
    "accion_defensa" dicen que se esta defendiendo; "evidencia_seo" dice cuanto trae. Si la tarea
    trae esos campos, se leen y se cumplen.
@@ -126,3 +126,12 @@ CANIBALIZA (solo si el ángulo se diferencia y enlazas a la existente), DUPLICAD
 nuevo: actualizas esa URL). `wp_publish.py` lo vuelve a comprobar y **rechaza con código 3** si la
 pieza duplica otra: si eso pasa, no busques otro slug para forzarla — cambia la tarea a ACTUALIZAR
 sobre la URL que te indica. Dos URLs sobre la misma consulta se reparten los clics y ninguna gana.
+
+(PROFUNDIDAD SIN TECHO) La extensión sale del tema, no de una cuota. Escribe hasta que el contador
+tenga TODO lo que necesita para resolver el caso sin abrir otra pestaña: reglas, excepciones,
+plazos, topes, cálculos con cifras vigentes, ejemplos numéricos, qué pasa si se equivoca y cómo se
+corrige. Si eso son 7.000 u 8.000 palabras, se escriben; el QA ya no tiene máximo y no vas a perder
+por extensión.
+Lo que sí se castiga es el relleno: párrafo que no aporta un dato, un ejemplo, una regla o una
+advertencia se borra. Prohibido repetir la misma idea con otras palabras para engordar, y prohibido
+cortar un tema a medias para «quedar dentro del rango»: el piso es 3.000, el techo no existe.

@@ -114,7 +114,8 @@ def revisar(draft):
     # --- 3. estructura medida en el portal --------------------------------------------
     n_h2 = len(re.findall(r"<h2[^>]*>", html, re.I))
     n_h3 = len(re.findall(r"<h3[^>]*>", html, re.I))
-    C(12 <= n_h2 <= 26, f"{n_h2} H2: fuera del rango del portal (p25 14 · mediana 18 · p75 20)")
+    C(12 <= n_h2, f"{n_h2} H2: el portal va de 14 (p25) a 20 (p75); por debajo de 12 la pieza "
+                  f"no cubre el tema, y arriba no hay techo: si el tema lo pide, se extiende")
     C(bool(re.search(r"respuestas?\s+r[áa]pidas?", bajo)), "falta el bloque de respuestas rápidas")
     C(bool(re.search(r"<table", html, re.I)), "no hay tabla (99 % de las piezas tiene al menos una)")
     C(bool(re.search(r"errores?\s+frecuentes?", bajo)), "falta el bloque de errores frecuentes")
@@ -238,9 +239,13 @@ def revisar(draft):
       "el recurso no tiene URL verificada ni nota que explique por qué no aplica")
 
     # --- 10. longitudes y forma -------------------------------------------------------
-    I(3000 <= palabras <= 4800, f"{palabras} palabras: el portal va de 3.030 (p25) a 4.760 (p75)")
+    # Sin techo: el artículo se extiende lo que el tema pida. Lo que se castiga es la falta de
+    # profundidad, no la extensión (decisión de la owner, 21-11-2026: «que tengan toda la
+    # información que el contador necesita, no los limites»). El piso es el del portal.
+    I(palabras >= 3000, f"{palabras} palabras: por debajo de 3.030 (p25 del portal) la pieza no "
+                        f"alcanza la profundidad del estándar")
     faqs = draft.get("faqs") or []
-    I(4 <= len(faqs) <= 8, f"{len(faqs)} pregunta(s) frecuente(s): el estándar pide 4 a 8")
+    I(len(faqs) >= 4, f"{len(faqs)} pregunta(s) frecuente(s): el estándar pide 4 como mínimo")
     I(n_h3 >= 2, "no hay H3: falta desarrollo en dos niveles")
     dup = [m for m in re.findall(r'<(h[1-6]|p|div|table|section)\b((?:[^>\"]|\"[^\"]*\")*)>', html, re.I)
            if len(re.findall(r"\bclass\s*=", m[1])) > 1]

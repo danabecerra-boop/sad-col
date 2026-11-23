@@ -288,17 +288,20 @@ Reglas del HTML:
 
 | Métrica | Rango | Medido en el portal (100 piezas recientes) |
 |---|---|---|
-| Palabras visibles | 3.000 – 4.800 | p25 3.030 · mediana 4.121 · p75 4.760 |
-| H2 | 12 – 26 | p25 14 · mediana 18 · p75 20 |
+| Palabras visibles | **3.000 mínimo, sin techo** | p25 3.030 · mediana 4.121 · p75 4.760 |
+| H2 | 12 mínimo, sin techo | p25 14 · mediana 18 · p75 20 |
 | Módulos `wp:html` | 6 o más | mediana 12 · mejores piezas 16–29 |
 | Tablas | 1 o más | 99 % de las piezas |
-| Preguntas frecuentes | 4 – 8 | — |
+| Preguntas frecuentes | 4 mínimo | — |
 | Fuentes oficiales | 4 – 6 | 99 % cierra con bloque de fuentes |
 | Enlaces internos | 3 – 6 | — |
 | Extracto / sumario | 130 – 165 caracteres | mediana 146 |
 
-La longitud **no** se recorta ni se infla: sale de la complejidad del tema. Si no llega al piso, falta
-desarrollo técnico; si se pasa del techo, sobra relleno.
+**La extensión no tiene techo.** El artículo se escribe hasta que el tema queda completo: todos los
+casos, las excepciones, los plazos, los cálculos y los errores que el contador va a encontrar. Si
+para eso hacen falta 6.000, 8.000 o 10.000 palabras, se escriben. Lo que no se admite es relleno:
+cada párrafo tiene que aportar un dato, un ejemplo, una regla o una advertencia. El piso de 3.000
+existe porque por debajo no se cubre el tema, no porque haya una cifra que alcanzar.
 
 ---
 
