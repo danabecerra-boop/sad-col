@@ -470,6 +470,20 @@ def cmd_draft(wp: WordPress, path: str, dry_run: bool, estado: str = "draft") ->
     es_update = (str(draft.get("accion", "")).lower() == "actualizar"
                  and draft.get("wp_post_id"))
     origen = draft.get("wp_post_id") if es_update else None
+    # NADA DE POSTS DUPLICADOS. Antes, un ACTUALIZAR en modo borrador creaba un post aparte con
+    # slug `<slug>-revision` (o `<slug>-2` cuando WordPress ya tenía el bueno). El 21-11-2026 eso
+    # dejó dos duplicados en el CMS: 16066 (horas extra) y 16068 (MUISCA, con la viva en 14648).
+    # Eran borradores, no contenido publicado, pero son la misma pieza dos veces en la biblioteca
+    # y un riesgo real si alguien los publica. La versión nueva se queda en el JSON local; se
+    # revisa con `--preview` (si hace falta verla en WordPress) y se aplica con `--aplicar <id>`.
+    preview = "--preview" in sys.argv or os.environ.get("SAD_COL_PREVIEW") == "1"
+    if es_update and not preview:
+        print(f"  ℹ ACTUALIZAR sin publicar: la versión nueva queda en el borrador local.")
+        print(f"    El post vivo {origen} no se toca y NO se crea ningún post nuevo.")
+        print(f"    Revisar en WordPress: --preview  ·  Aplicar: --aplicar {origen}")
+        print(f"    archivo: {path}")
+        return 0
+
     if es_update:
         # Idempotente: si el slug YA termina en -revision (porque el borrador se re-procesa),
         # no se le agrega otro sufijo. Antes esto generaba `...-revision-revision` y creaba

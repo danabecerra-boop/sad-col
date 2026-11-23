@@ -331,6 +331,10 @@ def estaciones_4_y_5(nombre, publicar=True, espera=45, hasta_qa=False):
         m_id = _re.search(r"post\.php\?post=(\d+)", salida)
         if m_id:
             globals()["_PID_BORRADOR"] = int(m_id.group(1))
+        else:
+            # Sin post nuevo: la versión nueva vive solo en el JSON local (nada de duplicados).
+            globals()["_SIN_BORRADOR"] = True
+            log("EST 5", "  ℹ no se creó post: el borrador queda en disco y se aplica con --aplicar")
         if r.returncode != 0:
             log("EST 5", f"✗ falló la creación del borrador de revisión (exit {r.returncode})")
             texto = notificar.mensaje(None, draft, informe, leer("data/estado.json"), "error",
@@ -370,7 +374,10 @@ def estaciones_4_y_5(nombre, publicar=True, espera=45, hasta_qa=False):
     pid = (globals().get("_PID_BORRADOR")
            or (destino if (accion in ("actualizar", "actualiza", "refresh") and destino) else None)
            or (pubs[-1]["wp_post_id"] if pubs else None))
-    if pid:
+    if globals().get("_SIN_BORRADOR"):
+        log("EST 5", "ℹ sin post nuevo que verificar: la versión vive en el borrador local "
+                     f"(se aplicará al {destino or 'post vivo'} cuando se apruebe)")
+    if pid and not globals().get("_SIN_BORRADOR"):
         log("EST 5", f"verificando de verdad en {espera}s "
                      f"(una escritura puede revertirse)...")
         time.sleep(espera)
