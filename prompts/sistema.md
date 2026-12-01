@@ -295,6 +295,7 @@ Reglas del HTML:
 | Preguntas frecuentes | 4 mínimo | — |
 | Fuentes oficiales | 4 – 6 | 99 % cierra con bloque de fuentes |
 | Enlaces internos | 3 – 6 | — |
+| Bloque Alegra Bot | 1 por artículo | H2 + módulo `sad-agente-modulo` + pedido copiable + CTA con UTM del bloque |
 | Extracto / sumario | 130 – 165 caracteres | mediana 146 |
 
 **La extensión no tiene techo.** El artículo se escribe hasta que el tema queda completo: todos los
@@ -417,3 +418,13 @@ revisión del equipo, le cambia la fecha y descoloca lo que ya estaba aprobado.
   plazo nuevo— y el borrador lo declara con `novedad_normativa: true` y explica cuál es la novedad.
 
 El parámetro es `SAD_COL_ENFRIAMIENTO_DIAS` (por defecto 21).
+
+## Bloque de Alegra Bot
+
+Cada artículo cierra el desarrollo con un bloque que enseña a usar **Alegra Bot** en el tema de esa
+pieza: un H2 que pregunta cómo ayuda, un párrafo de contexto, un pedido copiable, la lista de qué
+aporta y qué revisa el contador, y el CTA al agente con la UTM del bloque
+(`col_allpmkt-agente-ia-alegra-global_agente` · `utm_term=bloque-agente` · `utm_content=abierta-click`).
+Se genera con `scripts/bloque_alegra_bot.py` a partir de `data/bloques/alegra-bot.html`; no se
+escribe a mano. El QA lo exige como crítico y el aviso de responsabilidad del contador es parte del
+bloque, no un añadido.

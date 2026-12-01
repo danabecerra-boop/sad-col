@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -188,6 +189,16 @@ def construir_fixture():
     for url, ancla in enlaces_rel:
         html += f'\n<li><a href="{url}">{ancla}</a></li>'
     html += '</ul>\n<!-- /wp:list -->\n'
+    # Bloque de Alegra Bot: estándar del portal (30-11-2026). Se genera con el mismo script que usa
+    # el productor, para que la prueba no dependa de un HTML escrito a mano aquí.
+    import bloque_alegra_bot as _bot
+    html += _bot.generar(
+        "col", "retencion-en-la-fuente",
+        "¿Cómo puede ayudarte Alegra Bot a revisar la retención en la fuente?",
+        "¿Tienes la retención del periodo bajo control?",
+        "Analiza los registros de retenciones del periodo y señala las diferencias que debo revisar. "
+        "No determines impuestos: entrégame una tabla de hallazgos y preguntas por validar.")
+
     html += _h2("Fuentes oficiales y normativas")
     html += _parrafo("Los criterios se fundamentan en el Estatuto Tributario y en las resoluciones de la "
                      "DIAN que fijan las tarifas y cuantías mínimas del periodo.")
@@ -286,6 +297,8 @@ def mutar(base):
     m("datos por verificar abiertos", "dato(s) por verificar", lambda d: d.update(datos_por_verificar=["tarifa de retención de servicios 2026"]))
     m("sin recurso ni lead magnet", "recurso de conversión", lambda d: d.update(recurso={}, lead_magnet=None))
     m("class duplicado", "class` duplicado", lambda d: d.update(html=d["html"].replace('<h2 class="wp-block-heading">', '<h2 class="wp-block-heading" class="x">', 1)))
+    m("sin bloque de Alegra Bot", "Alegra Bot",
+      lambda d: d.update(html=re.sub(r"(?is)<h2[^>]*>(?:(?!</h2>).)*alegra\s*bot.*?</section>", "", d["html"])))
     m("sin párrafos de introducción", "antes del primer H2", lambda d: d.update(html=d["html"][d["html"].find("<!-- wp:heading -->"):]))
     return M
 

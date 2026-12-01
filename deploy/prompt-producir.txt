@@ -135,3 +135,20 @@ por extensión.
 Lo que sí se castiga es el relleno: párrafo que no aporta un dato, un ejemplo, una regla o una
 advertencia se borra. Prohibido repetir la misma idea con otras palabras para engordar, y prohibido
 cortar un tema a medias para «quedar dentro del rango»: el piso es 3.000, el techo no existe.
+
+(BLOQUE ALEGRA BOT · OBLIGATORIO) Todo articulo lleva un bloque que ENSEÑA a usar Alegra Bot en el
+tema de la pieza. No es un banner: es una seccion con H2, un pedido copiable y el enlace al agente.
+1. Genera el HTML con el script, no lo escribas a mano:
+   `bin/py scripts/bloque_alegra_bot.py --pais col --articulo <slug> --h2 "¿Cómo puede ayudarte
+    Alegra Bot a <lo de ESTE articulo>?" --headline "<pregunta corta>" --prompt "<pedido real>"`
+2. El `--prompt` habla del tema del articulo y se puede pegar tal cual en Alegra Bot: pide analizar
+   datos concretos del periodo, comparar contra el resumen contable, devolver una tabla de
+   hallazgos y NO determinar impuestos.
+3. El CTA lleva SIEMPRE la UTM del bloque de agente:
+   utm_source=siempre_al_dia · utm_medium=referral ·
+   utm_campaign=col_allpmkt-agente-ia-alegra-global_agente · utm_term=bloque-agente · utm_content=abierta-click
+   El script la pone; si la escribes a mano y cambia un parametro, el QA lo marca critico.
+4. El bloque deja claro que la determinacion de bases, tarifas y obligaciones sigue siendo del
+   contador, y el modulo incluye el aviso de que Alegra Bot puede cometer errores.
+5. Va una sola vez por articulo, antes de «Articulos relacionados» y preferiblemente despues del
+   desarrollo tecnico, donde el lector ya sabe que tiene que hacer.
