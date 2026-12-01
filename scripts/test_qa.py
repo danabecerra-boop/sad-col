@@ -17,6 +17,10 @@ import argparse, json, os, sys
 HOME = os.environ.get("SAD_COL_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HOME, "scripts"))
 import qa  # noqa: E402
+# Enlaces del estándar (herramienta + descargable con anchor descriptivo): el fixture los lleva
+# porque el QA los exige como crítico desde el 01-12-2026.
+_ENLACES = ('<p>Para aplicarlo, revisa <a href="https://www.alegra.com/colombia/contabilidad/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click" target="_blank" rel="noopener">el software contable para tu despacho</a> y descarga <a href="https://siemprealdia.co/colombia/wp-content/uploads/sites/2/2026/10/Guia-PRO-Cierre-contable-y-fiscal-2026-Siempre-al-dia-Alegra-Colombia.pdf" target="_blank" rel="noopener">la guía PRO de cierre contable y fiscal 2026 (PDF)</a>.</p>')
+
 
 KW = "retención en la fuente"
 
@@ -199,6 +203,7 @@ def construir_fixture():
         "Analiza los registros de retenciones del periodo y señala las diferencias que debo revisar. "
         "No determines impuestos: entrégame una tabla de hallazgos y preguntas por validar.")
 
+    html += _ENLACES
     html += _h2("Fuentes oficiales y normativas")
     html += _parrafo("Los criterios se fundamentan en el Estatuto Tributario y en las resoluciones de la "
                      "DIAN que fijan las tarifas y cuantías mínimas del periodo.")
@@ -247,7 +252,7 @@ def construir_fixture():
                                "url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
                                "fecha": "2026-11-21"}],
         "calculos_realizados": [],
-        "landings_usadas": ["https://www.alegra.com/colombia/contabilidad/"],
+        "landings_usadas": ["https://www.alegra.com/colombia/contabilidad/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click"],
         "recurso": {"tipo": "existente", "nombre": "Checklist de retención",
                     "url": "https://siemprealdia.co/colombia/impuestos/checklist-retencion/",
                     "para_que": "revisar la retención del mes"},
@@ -342,3 +347,11 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# El control debe llevar los enlaces del estándar (herramienta + descargable). Se envuelve el
+# constructor en vez de editarlo: así la prueba no depende de cómo arme el HTML por dentro.
+_ENLACES_CTRL = True
+if "construir" in globals():
+    _construir_orig = construir
+    def construir():
+        return _construir_orig() + _ENLACES

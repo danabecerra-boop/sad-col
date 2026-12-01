@@ -1,0 +1,71 @@
+{
+  "herramientas": [
+    {
+      "nombre": "Alegra Contabilidad",
+      "url": "https://www.alegra.com/colombia/contabilidad/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click",
+      "anchor": "el software contable para tu despacho",
+      "cuando": "registros, conciliaciones, reportes y cierre"
+    },
+    {
+      "nombre": "Nómina electrónica",
+      "url": "https://www.alegra.com/colombia/nomina-electronica/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click",
+      "anchor": "la nómina electrónica que se transmite a la DIAN",
+      "cuando": "nómina, prestaciones y seguridad social"
+    },
+    {
+      "nombre": "Facturación electrónica",
+      "url": "https://www.alegra.com/colombia/facturacion-electronica/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click",
+      "anchor": "la facturación electrónica con trazabilidad DIAN",
+      "cuando": "facturación, CUFE y notas crédito"
+    },
+    {
+      "nombre": "Alegra Bot",
+      "url": "https://www.alegra.com/colombia/ia/agente/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=col_allpmkt-agente-ia-alegra-global_agente&utm_term=bloque-agente&utm_content=abierta-click",
+      "anchor": "el asistente de IA para contadores",
+      "cuando": "siempre, en el bloque de Alegra Bot"
+    }
+  ],
+  "descargables": [
+    {
+      "nombre": "Guía PRO cierre contable y fiscal 2026",
+      "tema": [
+        "cierre",
+        "conciliacion"
+      ],
+      "anchor": "la guía PRO de cierre contable y fiscal 2026 (PDF)",
+      "url": "https://siemprealdia.co/colombia/wp-content/uploads/sites/2/2026/10/Guia-PRO-Cierre-contable-y-fiscal-2026-Siempre-al-dia-Alegra-Colombia.pdf"
+    },
+    {
+      "nombre": "Guía tributaria Colombia 2026",
+      "tema": [
+        "impuestos",
+        "retencion",
+        "iva",
+        "renta"
+      ],
+      "anchor": "la guía tributaria de Colombia 2026 (PDF)",
+      "url": "https://siemprealdia.co/colombia/wp-content/uploads/sites/2/2026/01/Guia-Tributaria-COLOMBIA-2026-Siempre-Al-Dia-Alegra.pdf"
+    },
+    {
+      "nombre": "Guía PRO sanciones en renta de personas naturales 2026",
+      "tema": [
+        "sanciones",
+        "renta",
+        "personas naturales"
+      ],
+      "anchor": "la guía PRO de sanciones en renta de personas naturales 2026 (PDF)",
+      "url": "https://siemprealdia.co/colombia/wp-content/uploads/sites/2/2026/10/Guia_PRO_Sanciones_Renta_Personas_Naturales_SAD_COL_Alegra_2026_Final.pdf.pdf"
+    },
+    {
+      "nombre": "Guía de devolución de saldos a favor DIAN",
+      "tema": [
+        "devolucion",
+        "saldo a favor"
+      ],
+      "anchor": "la guía de devolución de saldos a favor ante la DIAN (PDF)",
+      "url": "https://siemprealdia.co/colombia/wp-content/uploads/sites/2/2024/10/Guia_Devolucion_Saldos_DIAN_Siempre_Al_Dia_Alegra.pdf"
+    }
+  ],
+  "actualizado": "2026-12-01",
+  "nota": "Catalogo de enlaces verificados (HTTP 200) para el bloque de herramientas y descargables. El articulo enlaza al menos UNA herramienta y UN descargable del tema, con anchor descriptivo."
+}

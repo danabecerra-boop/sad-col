@@ -175,3 +175,13 @@ tarde) y el cupo son **dos piezas al día en total**. Medido el 01-12-2026: una 
 owner para «actualizar el cierre» se interpretó como una lista y salieron dos artículos en la misma
 corrida; el resultado era correcto, el reparto no. Si al terminar la pieza el cupo del día ya está
 cumplido, avisa y para.
+
+(ENLACES A HERRAMIENTAS Y DESCARGABLES · OBLIGATORIO) Todo artículo lleva, dentro del texto, al
+menos **un enlace a una herramienta de Alegra** y **uno a un descargable del portal**, con anchor
+descriptivo: el texto del enlace dice qué se obtiene («la guía PRO de cierre contable y fiscal 2026
+(PDF)», «el software contable para tu despacho»). Prohibido «clic aquí», «descargar» o «ver más».
+El catálogo con las URLs verificadas está en `data/recursos.json`: elige la herramienta y el
+descargable que correspondan al tema del artículo, no los pegues al azar ni todos juntos.
+El enlace a la herramienta lleva la UTM (`utm_source=siempre_al_dia`, `utm_medium=referral`,
+`utm_campaign=<país>-herramienta-contable`, `utm_term=enlace-herramienta`, `utm_content=abierta-click`).
+El QA lo exige como crítico: sin herramienta y sin descargable con anchor, la pieza no se publica.
