@@ -12,7 +12,7 @@ import ast, glob, os, re, sys
 HOME = os.environ.get("SAD_COL_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STDLIB = {
     "__future__", "argparse", "ast", "base64", "collections", "copy", "csv", "datetime", "decimal",
-    "email", "glob", "hashlib", "html", "http", "importlib", "io", "itertools", "json", "math",
+    "difflib", "email", "glob", "hashlib", "html", "http", "importlib", "io", "itertools", "json", "math",
     "os", "pathlib", "random", "re", "runpy", "shlex", "shutil", "socket", "sqlite3", "ssl",
     "string", "struct", "subprocess", "sys", "tempfile", "textwrap", "time", "unicodedata",
     "platform", "urllib", "warnings", "xml", "zipfile", "zlib", "unicodedata",

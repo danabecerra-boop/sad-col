@@ -404,6 +404,34 @@ def cmd_aplicar(wp: "WordPress", draft_path: str, post_id: int, dry_run: bool) -
     print(f"  ✓ verificado: status={back.get('status')} · slug={back.get('slug')}")
     purgar_cache()
     print(f"  revisar: {wp.base}/wp-admin/post.php?post={post_id}&action=edit")
+
+    # Registro en data/estado.json. Sin esto la rama ACTUALIZAR no dejaba rastro y
+    # `notificar.py` —que decide el mensaje por el estado CONFIRMADO, no por `accion`— leía
+    # «sin registro» como borrador y anunciaba «Borrador listo / DRAFT» sobre una pieza ya
+    # publicada (medido el 23-11-2026 en col-cola2-093 y col-cola2-190).
+    if st2 == 200:
+        home = os.environ.get("SAD_COL_HOME", os.getcwd())
+        state_path = os.path.join(home, "data", "estado.json")
+        try:
+            state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
+            pubs = [x for x in state.get("publicaciones", []) if x.get("wp_post_id") != post_id]
+            pubs.append({
+                "task_id": draft.get("tarea_id"),
+                "wp_post_id": post_id,
+                "media_id": payload.get("featured_media") or vivo.get("featured_media"),
+                "url_admin": f"{wp.base}/wp-admin/post.php?post={post_id}&action=edit",
+                "slug": back.get("slug"),
+                "semaforo": draft.get("semaforo", "desconocido"),
+                "estado": back.get("status"),
+                "fecha": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+            })
+            state["publicaciones"] = pubs
+            os.makedirs(os.path.dirname(state_path), exist_ok=True)
+            json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            print(f"    estado:  {state_path} (registrado como {back.get('status')})")
+        except Exception as exc:
+            print(f"    ⚠ no se pudo registrar en estado.json: {exc}")
+
     return 0 if st2 == 200 and back.get("status") == vivo.get("status") else 1
 
 

@@ -235,6 +235,24 @@ def _url_limpia(u):
     return str(u or "").strip().split("#")[0].rstrip("/").lower()
 
 
+def _destino_perenne(link):
+    """URL perenne del mismo post: quita el año del último segmento y CONSERVA la ruta.
+
+    Antes se armaba con BASE + slug sin año, y se perdía la carpeta de categoría:
+    /colombia/impuestos/uvt-2026/ → /colombia/uvt/, que da 404 (comprobado el 23-11-2026).
+    Un 301 a un 404 con 172.000 impresiones detrás borra la página.
+    """
+    from urllib.parse import urlsplit, urlunsplit
+    s = urlsplit(str(link or ""))
+    segs = [x for x in s.path.split("/") if x]
+    if not segs:
+        return ""
+    segs[-1] = re.sub(r"-(?:20\d{2})(?=-|$)", "", segs[-1]).strip("-")
+    if not segs[-1]:
+        return ""
+    return urlunsplit((s.scheme, s.netloc, "/" + "/".join(segs) + "/", "", ""))
+
+
 def _slug(texto, limite=60):
     """Slug legible a partir de un título.
 
@@ -503,9 +521,25 @@ def cola0_entrantes():
         d = json.load(open(ruta, encoding="utf-8"))
     except Exception:
         return []
+    # La entrante NUNCA se marcaba como `atendida`: el monitor la vuelve a escribir cada mañana y
+    # la misma novedad entraba a Cola 0 todos los días. Medido el 23-11-2026 con la Resolución DIAN
+    # 000012 de 2026: publicada el 21-11 (post 14017) y de nuevo primera del plan el 23-11, esta vez
+    # como ACTUALIZAR de otra URL. Se cruza contra estado.json por `task_id` y solo se da por
+    # atendida la que llegó a `publish`: una que quedó en borrador sigue en la cola.
+    publicadas = set()
+    try:
+        _e = json.load(open(os.path.join(HOME, "data", "estado.json"), encoding="utf-8"))
+        for _p in _e.get("publicaciones") or []:
+            if str(_p.get("estado") or "").lower() == "publish" and _p.get("task_id"):
+                publicadas.add(str(_p["task_id"]).strip())
+    except (OSError, ValueError):
+        pass
     out = []
     for i, t in enumerate(d.get("tareas") or [], start=1):
         if t.get("atendida"):
+            continue
+        tid = str(t.get("task_id") or "").strip()
+        if tid and tid in publicadas:
             continue
         titulo = str(t.get("titulo") or "").strip()
         if not titulo:
@@ -630,6 +664,8 @@ def decidir():
             vistos.add(s)
 
     tareas, resumen = [], {"crear": 0, "actualizar": 0, "redirigir": 0}
+    # Destinos vivos según el sitemap: un 301 solo se propone si el destino existe de verdad.
+    vivas = {_url_limpia(u) for u in urls}
 
     # Una sola consulta a GSC para toda la corrida: se reusa en cada página de la Cola 2.
     metricas_gsc = gsc_metricas()
@@ -753,7 +789,19 @@ def decidir():
             resumen["enfriamiento"] = resumen.get("enfriamiento", 0) + 1
             continue
 
-        accion = "REDIRIGIR" if any(e["senal"] == "anio_en_slug" for e in ev) else "ACTUALIZAR"
+        accion = "ACTUALIZAR"
+        destino = None
+        if any(e["senal"] == "anio_en_slug" for e in ev):
+            destino = _destino_perenne(p.get("link"))
+            if (destino and _url_limpia(destino) != _url_limpia(p.get("link"))
+                    and _url_limpia(destino) in vivas):
+                accion = "REDIRIGIR"
+            else:
+                # Sin URL perenne viva en el sitemap, el 301 va a un 404 o a una cadena que
+                # termina en el año anterior (uvt-2026 → uvt → uvt-2026). Se refresca en su URL.
+                destino = None
+                razones.append("No hay URL perenne viva en el sitemap que reciba el 301: "
+                               "se refresca la pieza en su URL actual en vez de redirigir")
         resumen[accion.lower()] += 1
 
         tareas.append({
@@ -778,10 +826,8 @@ def decidir():
             "potencial_clics_mes": round(potencial),
             "razones": razones,
             "evidencia": ev,
-            "redirect_301": ({"de": p.get("link"),
-                              "a": f"{BASE}/"
-                                   f"{re.sub(r'-(?:20[0-9]{2})(?=-|$)', '', slug)}/"}
-                             if accion == "REDIRIGIR" else None),
+            "redirect_301": ({"de": p.get("link"), "a": destino}
+                             if accion == "REDIRIGIR" and destino else None),
         })
 
     # --- Cola 1: novedades normativas del radar.

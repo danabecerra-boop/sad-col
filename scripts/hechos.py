@@ -79,6 +79,11 @@ def cargar_corpus():
     """
     por_linea, completo = [], []
     for rel in FUENTES_DE_VERDAD:
+        # Los archivos de trabajo que empiezan con «_» (_no_publicable.md, _pendientes_*.md) NO son
+        # fuente: enumeran justo las cifras que no se pueden respaldar, con su contexto. Si se
+        # indexaran, cada hueco se respaldaría a sí mismo y la compuerta se cerraría sola.
+        if os.path.basename(rel).startswith("_"):
+            continue
         ruta = os.path.join(HOME, rel)
         if not os.path.exists(ruta):
             continue

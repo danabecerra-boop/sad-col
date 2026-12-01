@@ -47,6 +47,21 @@ fecha de vigencia es una tabla que caduca.
 - **Salario mínimo 2025 (comparativo)** — $1.423.500 (Decreto 1572 de 24-12-2024, derogado por el
   Decreto 1469 de 2025). ✅
 - **Salario mínimo diario 2026** — $58.363,50 (mensual ÷ 30). ✅ (cálculo declarado)
+- **IPC octubre 2026** — variación anual **6,30 %**, mensual **0,20 %** y año corrido **5,94 %**
+  (DANE, boletín técnico del 09-11-2026). ✅
+  <https://www.dane.gov.co/files/operaciones/IPC/oct2026/bol-IPC-oct2026.pdf>
+- **IPC septiembre 2026 (comparativo)** — 6,29 % anual. **IPC octubre 2025** — 5,51 % anual. ✅ (misma serie)
+- **Ingreso mensual de un trabajador en el mínimo con auxilio (2026)** — $2.000.000
+  ($1.750.905 + $249.095). ✅ (cálculo declarado)
+- **Topes que se recalculan cada 1 de enero con el nuevo SMMLV** — auxilio de transporte hasta 2 SMMLV;
+  exoneración del art. 114-1 E.T. por trabajadores que devenguen menos de 10 SMMLV; tope de pensión
+  25 SMMLV; IBC mínimo de independientes 1 SMMLV; aporte adicional al Fondo de Solidaridad desde
+  4 SMMLV. ✅
+- **Fijación del salario mínimo: plazos** — la Comisión Permanente de Concertación decide a más tardar
+  el **15 de diciembre** y, sin consenso, el Gobierno lo fija por decreto a más tardar el **30 de
+  diciembre** (parágrafo del art. 8 de la Ley 278 de 1996, condicionalmente exequible por Sentencia
+  C-815 de 1999). ✅
+  <http://www.secretariasenado.gov.co/senado/basedoc/ley_0278_1996.html>
 
 ---
 
@@ -82,6 +97,12 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
     (40 % de la renta líquida) como límite conjunto de deducciones y rentas exentas.
 14. **Decir que la exógena vence en febrero.** Vence entre abril y junio, según el último dígito del
     NIT; y el calendario del año gravable 2026 no está publicado a noviembre de 2026.
+15. **Presentar 182 horas (42 × 52 ÷ 12) como el divisor legal de la hora ordinaria.** Es el promedio
+    anual de horas efectivas que usan algunas firmas de nómina; ningún acto lo fija. El divisor es el
+    del **Concepto 16177 del 8-08-2023**: 42 ÷ 6 × 30 = **210 horas** ($1.750.905 ÷ 210 = $8.338 en
+    2026). Si la pieza necesita el promedio anual, lo nombra como metodología alterna y advierte que no
+    sirve para liquidar recargos; nunca lo llama «el divisor». Hoy lo afirman el post 15589 y el
+    borrador `col-cola2-020`: hay que corregirlo.
 
 ---
 
@@ -210,6 +231,17 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
 
 ### 3.2 Recargos y horas extra
 
+- **Divisor de horas para valor de la hora, recargos y extras: 210 con jornada de 42 h** — El
+  Ministerio del Trabajo fijó la metodología en el **Concepto 16177 del 8 de agosto de 2023**
+  (radicado 08SI2023120300000016177): horas diarias = horas semanales ÷ 6; horas del mes = horas
+  diarias × 30; valor de la hora = salario mensual ÷ horas del mes. Con 42 horas: 42 ÷ 6 = 7 y
+  7 × 30 = **210 horas** (con 44 horas eran 220). Con el mínimo de 2026: $1.750.905 ÷ 210 =
+  **$8.338**. La base es el salario ordinario, **sin auxilio de transporte**. *(norma: 2023-08-08)* 🟨
+  · Identificación: Concepto 16177 del 08-08-2023, radicado 08SI2023120300000016177. · El dominio
+  `mintrabajo.gov.co` no fue accesible el 27-11-2026 (la delegación de `www.` no responde y el apex
+  agota el tiempo), así que no se pudo pegar la URL del concepto: se deja el radicado como
+  identificación y la cifra queda 🟨, no ✅.
+- **Prohibido: presentar 182 horas (42 × 52 ÷ 12) como divisor legal** — ver §1, error 15.
 - **Recargo nocturno 2026** — 35% sobre el valor del trabajo diurno. No hay gradualidad pendiente: el 35% rige desde 2003 y en 2026 se mantiene. *(norma: 1990-12-28)* ✅
   <http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr005.html>
 - **Hora nocturna: inicio a las 7:00 p.m.** — El trabajo nocturno corre de 7:00 p.m. a 6:00 a.m. desde el 25 de diciembre de 2025 (seis meses después de la sanción de la Ley 2466 de 2025, del 25 de junio de 2025). *(norma: 2025-06-25)* 🟨
@@ -245,6 +277,29 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
   <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=246356>
 - **Carga patronal total 2026, con desglose** — Sin exoneración: salud 8,5% + pensión 12% + cajas 4% + SENA 2% + ICBF 3% = 29,5%, más ARL (0,522%–8,7%) → entre 30,02% y 38,2%. Con exoneración: pensión 12% + cajas 4% = 16%, más ARL → entre 16,52% y 24,7%. Adicional del Fondo de Solidaridad (1,5%–3%) solo si el IBC llega a 4 SMMLV. *(norma: 2026-11-21)* 🟨
   <http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993_pr004.html>
+
+### 3.3-bis Fechas de pago de aportes (PILA)
+
+- **Plazos de autoliquidación y pago de aportes** — El artículo 3.2.2.1 del Decreto 780 de 2016, modificado por el Decreto 923 de 2017, fija el pago a más tardar en un día hábil del mes siguiente según los dos últimos dígitos del NIT o documento: 2° día hábil 00 al 07; 3° 08 al 14; 4° 15 al 21; 5° 22 al 28; 6° 29 al 35; 7° 36 al 42; 8° 43 al 49; 9° 50 al 56; 10° 57 al 63; 11° 64 al 69; 12° 70 al 75; 13° 76 al 81; 14° 82 al 87; 15° 88 al 93; 16° 94 al 99. Aplica a salud, pensiones, riesgos laborales, SENA, ICBF y cajas de compensación. *(norma: Decreto 923 de 2017, que modifica el art. 3.2.2.1 del Decreto 780 de 2016)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=81954>
+- **Entidades públicas pagadoras de pensiones** — Las entidades públicas del orden nacional pagadoras de pensiones con nómina superior a 900.000 pensionados pagan a más tardar el primer día hábil del mes, sin importar los dígitos del NIT (parágrafo del art. 3.2.2.1). *(norma: Decreto 923 de 2017)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=81954>
+- **Planilla electrónica obligatoria por tramos** — 20 o más cotizantes desde el 6 de marzo de 2017; 10 a 19 desde el 1 de noviembre de 2017; 5 a 9 desde el 1 de marzo de 2018; 3 o 4 en municipios distintos de categoría 5 y 6 desde el 1 de junio de 2018. Hasta 2 cotizantes (y hasta 4 en municipios de categoría 5 y 6) pueden usar planilla asistida. *(norma: Decreto 923 de 2017, art. 3.2.3.9 del Decreto 780 de 2016)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=81954>
+- **Interés moratorio por aportes** — Los aportes no consignados dentro del plazo generan interés moratorio a cargo del empleador igual al que rige para el impuesto sobre la renta y complementarios (art. 23 de la Ley 100 de 1993), es decir, a la tasa del art. 635 del Estatuto Tributario. *(norma: Ley 100 de 1993, art. 23)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248>
+- **Sanciones de la UGPP por omisión o mora** — 5 % del valor dejado de liquidar y pagar por cada mes o fracción de mes de retardo, sin exceder el 100 % del aporte, si el aportante atiende el requerimiento; 10 % por mes o fracción, sin exceder el 200 %, si no lo atiende y la UGPP liquida oficialmente. Si la declaración se presenta antes del requerimiento no hay sanción. *(norma: art. 179 de la Ley 1607 de 2012, modificado por el art. 314 de la Ley 1819 de 2016)* ✅
+  <http://www.secretariasenado.gov.co/senado/basedoc/ley_1607_2012_pr004.html>
+- **Sanciones de la UGPP por inexactitud** — 35 % de la diferencia entre el valor a pagar y el declarado si corrige dentro del plazo de respuesta al requerimiento; 60 % de esa diferencia si la UGPP la determina en liquidación oficial. *(norma: art. 179 de la Ley 1607 de 2012, modificado por el art. 314 de la Ley 1819 de 2016)* ✅
+  <http://www.secretariasenado.gov.co/senado/basedoc/ley_1819_2016_pr006.html>
+- **Independientes: pago mes vencido** — El pago de cotizaciones de los trabajadores independientes se efectúa mes vencido, por periodos mensuales, por PILA y con los ingresos percibidos en el mes anterior. *(norma: Decreto 1273 de 2018, art. 2.2.1.1.7 del Decreto 780 de 2016)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=87624>
+- **IBC del independiente con prestación de servicios personales** — Mínimo el 40 % del valor mensualizado de cada contrato, sin incluir el IVA; nunca inferior a 1 SMMLV ni superior a 25 SMMLV. Si el contrato dura menos de un mes se cotiza por los días correspondientes. *(norma: Decreto 1273 de 2018, art. 3.2.7.1 del Decreto 780 de 2016)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=87624>
+- **Retención y giro por el contratante** — Los contratantes personas jurídicas, patrimonios autónomos y consorcios o uniones temporales con al menos una persona jurídica retienen y giran los aportes del contratista por PILA, en los plazos del art. 3.2.2.1 y con los dos últimos dígitos del NIT del contratante; si no retienen, responden por el giro y por los intereses de mora. *(norma: Decreto 1273 de 2018, arts. 3.2.7.2 y 3.2.7.4)* ✅
+  <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=87624>
+- **Reglas de aproximación de la PILA** — El Decreto 1990 de 2016 sustituyó el art. 3.2.1.5 del Decreto 780 de 2016 y fijó las reglas de aproximación de los valores de la planilla, además de unificar los plazos de pago de las clases de aportantes. *(norma: Decreto 1990 de 2016)* ✅
+  <https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/decreto-1990-de-2016.pdf>
 
 ### 3.4 Prestaciones sociales y licencias
 
@@ -463,7 +518,7 @@ Estas frases son **error crítico**, aunque el artículo esté bien escrito:
   <https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm>
 - **Información exógena · formato 1010** — El formato 1010 (versión 9) reporta socios, accionistas, comuneros, cooperados y asociados con su porcentaje de participación. *(norma: Resolución DIAN 000227 de 23 de septiembre de 2025)* ✅
   <https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm>
-- **Información exógena · sanción por no enviar o enviar mal** — La sanción del art. 651 E.T. es una multa de hasta 7.500 UVT: 1 % de las sumas no suministradas, 0,7 % de las suministradas con error, 0,5 % de las extemporáneas, y 0,5 UVT por cada dato cuando no hay base; se reduce al 10 % si se subsana antes del pliego de cargos. *(norma: Ley 2277 de 2022 (art. 80), que modifica el art. 651 E.T.)* ✅
+- **Información exógena · sanción por no enviar o enviar mal** — La sanción del art. 651 E.T. es una multa de hasta 7.500 UVT: 1 % de las sumas no suministradas, 0,7 % de las suministradas con error, 0,5 % de las extemporáneas, y 0,5 UVT por cada dato cuando no hay base; se reduce al 50 % si la omisión se subsana antes de que se notifique la sanción, y al 70 % si se subsana dentro de los dos meses siguientes a la notificación. *(norma: Ley 2277 de 2022 (art. 80), que modifica el art. 651 E.T.)* ✅
   <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm>
 - **Información exógena · UVT aplicable** — La UVT para 2026 es de $52.374, lo que fija todos los topes de la exógena del año gravable 2026. *(norma: Resolución DIAN 000238 de 15 de diciembre de 2025)* ✅
   <https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm>
@@ -541,3 +596,4 @@ escriben: si el artículo los necesita, la tarea se bloquea hasta verificarlos.
 - ⛔ **Matrícula mercantil: monto exacto de la tarifa 2026** (Societario, contable y formalización) — No fue posible verificar el valor en pesos ni los rangos exactos de la tabla tarifaria vigente para 2026. · intento: <https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76608>
 - ⛔ **Información exógena · calendario del año gravable 2026** (Procedimiento tributario, facturación y sanciones) — A noviembre de 2026 la DIAN no ha publicado un calendario propio de exógena para el año gravable 2026 (que se reporta en 2027); la página de Calendario Exógena solo ofrece pestañas hasta 'Vigencia 2025'. · intento: <https://www.dian.gov.co/impuestos/sociedades/ExogenaTributaria/CalendarioExogena/Paginas/default.aspx>
 - ⛔ **Régimen SIMPLE · agrupación de pagos** (Procedimiento tributario, facturación y sanciones) — No se encontró en el Estatuto Tributario ni en el DUR 1625 de 2016 una figura de 'agrupación de pagos' del SIMPLE distinta de la obligación de reportar en el recibo electrónico bimestral los ingresos por cada municipio o distrito. · intento: <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm>
+- ⛔ **Cronograma intermedio de la concertación del salario mínimo 2027** (Laboral y seguridad social) — Las fechas de trámite distintas de los dos plazos legales (26-11, 27-11, 07-12, 09-12, 10-12, 11 y 14-12, 21 a 23-12, 24-12 y 28-12) provienen de la nota de prensa del Ministerio del Trabajo del 18-11-2026, que no se pudo abrir al 27-11-2026: `www.mintrabajo.gov.co` tiene la delegación rota (sus servidores de nombres no responden) y el apex agota el tiempo; no hay copia en Wayback y el navegador del entorno no arranca. Las ocho coberturas de prensa consultadas coinciden entre sí, pero prensa no es fuente primaria. **Solo son publicables los plazos del art. 8 de la Ley 278 de 1996 (15 y 30 de diciembre)**, que sí están leídos en el acto. · intento: <https://mintrabajo.gov.co/web/guest/aprobado-cronograma-para-la-concertaci%C3%B3n-del-salario-m%C3%ADnimo-de-2027-en-colombia>
