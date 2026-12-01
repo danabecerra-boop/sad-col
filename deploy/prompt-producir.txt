@@ -152,3 +152,15 @@ tema de la pieza. No es un banner: es una seccion con H2, un pedido copiable y e
    contador, y el modulo incluye el aviso de que Alegra Bot puede cometer errores.
 5. Va una sola vez por articulo, antes de «Articulos relacionados» y preferiblemente despues del
    desarrollo tecnico, donde el lector ya sabe que tiene que hacer.
+
+(TEMPORADA Y ACTUALIDAD · PRIORIDAD) La tarea puede traer `temporada: true` y `motivo_temporada`.
+Esas piezas se atienden PRIMERO: es lo que el cliente está buscando este mes (cierre contable y
+fiscal, calendario tributario, vencimientos del mes en curso y del siguiente). Si la tarea trae
+`obsoleta_por_fecha: true`, NO se produce: habla de un mes que ya pasó; se retoma cuando vuelva la
+temporada.
+
+(AÑO VENCIDO EN EL TÍTULO) Si el título dice un año anterior al actual, la pieza se reescribe
+COMPLETA para el año en curso: título y meta con el año nuevo, tasas, topes, formularios, plazos y
+normativa vigentes, ejemplos recalculados con las cifras del año. El slug NO se toca (una URL que
+ya rankea no se cambia): se conserva el ID y la canónica. Cambiar solo el año del título y dejar el
+cuerpo con las cifras viejas es un error grave: la pieza quedaría falsa.
