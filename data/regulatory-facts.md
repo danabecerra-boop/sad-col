@@ -597,3 +597,14 @@ escriben: si el artículo los necesita, la tarea se bloquea hasta verificarlos.
 - ⛔ **Información exógena · calendario del año gravable 2026** (Procedimiento tributario, facturación y sanciones) — A noviembre de 2026 la DIAN no ha publicado un calendario propio de exógena para el año gravable 2026 (que se reporta en 2027); la página de Calendario Exógena solo ofrece pestañas hasta 'Vigencia 2025'. · intento: <https://www.dian.gov.co/impuestos/sociedades/ExogenaTributaria/CalendarioExogena/Paginas/default.aspx>
 - ⛔ **Régimen SIMPLE · agrupación de pagos** (Procedimiento tributario, facturación y sanciones) — No se encontró en el Estatuto Tributario ni en el DUR 1625 de 2016 una figura de 'agrupación de pagos' del SIMPLE distinta de la obligación de reportar en el recibo electrónico bimestral los ingresos por cada municipio o distrito. · intento: <https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm>
 - ⛔ **Cronograma intermedio de la concertación del salario mínimo 2027** (Laboral y seguridad social) — Las fechas de trámite distintas de los dos plazos legales (26-11, 27-11, 07-12, 09-12, 10-12, 11 y 14-12, 21 a 23-12, 24-12 y 28-12) provienen de la nota de prensa del Ministerio del Trabajo del 18-11-2026, que no se pudo abrir al 27-11-2026: `www.mintrabajo.gov.co` tiene la delegación rota (sus servidores de nombres no responden) y el apex agota el tiempo; no hay copia en Wayback y el navegador del entorno no arranca. Las ocho coberturas de prensa consultadas coinciden entre sí, pero prensa no es fuente primaria. **Solo son publicables los plazos del art. 8 de la Ley 278 de 1996 (15 y 30 de diciembre)**, que sí están leídos en el acto. · intento: <https://mintrabajo.gov.co/web/guest/aprobado-cronograma-para-la-concertaci%C3%B3n-del-salario-m%C3%ADnimo-de-2027-en-colombia>
+
+---
+
+## Actualizaciones verificadas — 01-12-2026
+
+- 🟨 **Ley de Rescate Económico (Proyecto de Ley 477 de 2026 Cámara):** la ponencia **no se radicó**
+  el 29 de octubre como se informó al inicio; fue **aplazada por falta de acuerdos** y las comisiones
+  económicas quedaron citadas para el **2 de diciembre de 2026**. Según el ponente faltan cerca de
+  **$15 billones** de recaudo por acordar. Sigue **sin ser ley**: ninguna tarifa del proyecto se aplica
+  hasta su aprobación y promulgación. Fuentes: Cámara de Representantes (citación de comisiones) y
+  prensa del 01-12-2026 (El Tiempo, La FM, Infobae).

@@ -1,0 +1,17 @@
+{
+  "origen": "owner",
+  "pais": "col",
+  "detectado": "2026-12-01T12:00:00-04:00",
+  "tareas": [
+    {
+      "titulo": "Ley de Rescate Económico: ponencia aplazada y comisiones citadas para el 2 de diciembre",
+      "norma": "Proyecto de Ley 477 de 2026 Cámara",
+      "url_fuente": "https://www.camara.gov.co/ponencia-de-ley-de-rescate-fiscal-se-radicaria-el-miercoles/",
+      "fecha_norma": "2026-12-01",
+      "accion_sugerida": "actualizar",
+      "urgencia": "ALTA",
+      "url_objetivo": "https://siemprealdia.co/colombia/impuestos/reforma-tributaria/",
+      "resumen": "La nota sigue con el estado del 29-oct (radicado). La ponencia se aplazo por falta de acuerdos y las comisiones economicas quedaron citadas para el 2-dic-2026; segun el ponente faltan cerca de $15 billones de recaudo por acordar. El proyecto sigue sin ser ley: ninguna tarifa se aplica hasta la promulgacion."
+    }
+  ]
+}
