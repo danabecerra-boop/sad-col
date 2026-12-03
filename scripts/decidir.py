@@ -1137,6 +1137,37 @@ def decidir():
     def _adelgazar(t):
         return {k: v for k, v in t.items() if k in CAMPOS_QUE_SIRVEN and v not in (None, "", [], {})}
 
+    # --- FILTRO DURO: lo que se tocó hace poco no vuelve a entrar al plan ---------------
+    # El enfriamiento de la Cola 2 no alcanzaba a las colas 0 y 1, ni a las tareas que ya
+    # venían del plan del día anterior: el productor podía reescribir una pieza recién
+    # publicada y borrar el trabajo del equipo. Acá se descarta toda tarea cuyo post se haya
+    # modificado dentro de la ventana, salvo que venga pedida por la owner (origen «owner»
+    # o tarea forzada `ext-`).
+    _mod = {p.get("id"): p.get("modified") for p in posts if p.get("id")}
+    _estado_pub = {}
+    try:
+        _est = json.load(open(os.path.join(HOME, "data", "estado.json"), encoding="utf-8"))
+        for _p in (_est.get("publicaciones") or []):
+            if _p.get("wp_post_id") and _p.get("fecha"):
+                _estado_pub[_p["wp_post_id"]] = _p["fecha"]
+    except Exception:
+        pass
+    _conservar = []
+    for _t in tareas:
+        _forzada = (_t.get("origen") == "owner") or str(_t.get("task_id", "")).startswith("ext-")
+        _pid = _t.get("wp_post_id")
+        if _forzada or not _pid:
+            _conservar.append(_t)
+            continue
+        _d = dias_desde(_estado_pub.get(_pid) or _mod.get(_pid))
+        if _d is not None and _d < ENFRIAMIENTO_DIAS:
+            continue
+        _conservar.append(_t)
+    if len(_conservar) != len(tareas):
+        print(f"  enfriamiento: {len(tareas) - len(_conservar)} tareas descartadas "
+              f"(piezas tocadas en los últimos {ENFRIAMIENTO_DIAS} días)")
+    tareas = _conservar
+
     PENDIENTES_EN_EL_DIGEST = 8
     ordenadas = [_adelgazar(t) for t in tareas if not t.get("ya_producida")]
     pendientes = ordenadas[:PENDIENTES_EN_EL_DIGEST]
